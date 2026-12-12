@@ -959,6 +959,47 @@ html.lenis,html.lenis body{height:auto}
 .in .td-v{opacity:1}
 .ph2.col img{filter:none}
 @media(prefers-reduced-motion:reduce){.bp{animation:none}.bc,.sv-line{stroke-dashoffset:0}.bs,.sk-p,.ds-m,.td-v,.nt li,.tgx>div{opacity:1;transform:none}.sk-l{clip-path:none}.td-b{transform:none}}
+/* ---------- LAB: research + side projects ---------- */
+.lx{background:linear-gradient(180deg,var(--ink-3) 0%,var(--ink) 26%,var(--ink) 100%);position:relative;isolation:isolate;overflow:clip}
+.lx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(94,216,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(94,216,200,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+.lx-lede{max-width:66ch;font-size:clamp(16px,1.2vw,18.5px);line-height:1.65;color:var(--bone-dim);margin:0 0 clamp(40px,5vw,72px)}
+.lx-tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.lx-dot{width:7px;height:7px;border-radius:50%;background:var(--ember);animation:lxPulse 2.4s infinite}
+@keyframes lxPulse{0%{box-shadow:0 0 0 0 rgba(240,138,75,.55)}70%{box-shadow:0 0 0 10px rgba(240,138,75,0)}100%{box-shadow:0 0 0 0 rgba(240,138,75,0)}}
+.lx h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;margin:14px 0 0;font-size:clamp(34px,3.6vw,56px);color:var(--bone);text-wrap:balance}
+.lx-sub{font-family:var(--f-serif);font-style:italic;font-size:clamp(19px,1.55vw,23px);line-height:1.3;color:var(--bone);margin:14px 0 0;max-width:40ch}
+.lx-body{color:var(--bone-dim);font-size:15px;line-height:1.65;margin:16px 0 0;max-width:62ch}
+.lx-research{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);padding:clamp(22px,3vw,44px);border:1px solid var(--rule-d);border-radius:4px;background:linear-gradient(140deg,rgba(94,216,200,.07),rgba(224,96,154,.035) 55%,rgba(240,138,75,.06))}
+.lx-steps{list-style:none;counter-reset:lxs;margin:24px 0 0;padding:0;display:grid;gap:14px;max-width:62ch}
+.lx-steps li{counter-increment:lxs;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.6;color:var(--bone-dim)}
+.lx-steps li::before{content:"0" counter(lxs);font-family:var(--f-mono);font-size:11.5px;color:var(--steel);padding-top:3px}
+.lx-steps b{color:var(--bone);font-weight:600}
+.lx-note{margin:22px 0 0;padding:12px 14px;border-left:2px solid var(--ember);background:rgba(240,138,75,.07);font-size:13.5px;line-height:1.6;color:var(--bone-dim);max-width:62ch}
+.lx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.lx-chips li{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--rule-d);border-radius:999px;color:var(--bone-dim)}
+.lx-media{display:grid;gap:22px;align-content:start}
+.lx figure{margin:0}
+.lx figure img{display:block;width:100%;height:auto;border:1px solid var(--rule-d);border-radius:3px;background:#fff}
+.lx figure .cap{margin-top:10px}
+.lx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(20px,2.4vw,36px)}
+.lx-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule-d);border-radius:4px;overflow:hidden;background:rgba(13,18,34,.72)}
+.lx-card figure img{border:0;border-bottom:1px solid var(--rule-d);border-radius:0;aspect-ratio:16/10;object-fit:cover;object-position:left top;background:#0d1222}
+.lx-in{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.4vw,34px)}
+.lx-card h3{font-size:clamp(30px,2.8vw,44px)}
+.lx-gest{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:20px 0 0}
+.lx-gest div{border:1px solid var(--rule-d);padding:10px 12px;border-radius:3px}
+.lx-gest dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--posy)}
+.lx-gest dd{margin:4px 0 0;font-size:14px;color:var(--bone)}
+.lx-foot{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.lx-status{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim)}
+@media(max-width:980px){.lx-research,.lx-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lx-dot{animation:none}}
+.lx-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-d);border-bottom:1px solid var(--rule-d)}
+.lx-thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;background:#0d1222}
+.lx-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}
+.lx-wide figure{display:flex;align-items:center;padding:clamp(18px,2.4vw,32px);background:#fff;border-left:1px solid var(--rule-d)}
+.lx-wide figure img{border:0;aspect-ratio:auto;background:#fff}
+@media(max-width:980px){.lx-wide{grid-template-columns:1fr}.lx-wide figure{border-left:0;border-top:1px solid var(--rule-d);order:-1}}
 </style>
 </head>
 <body>
@@ -975,7 +1016,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap nav-in">
     <a class="mark" href="#top" aria-label="Back to top"><b>S</b><span>Shubham Suryawanshi</span></a>
     <nav class="nav-links" id="navlinks" aria-label="Sections">
-      <a href="#about">About</a><a href="#works">Works</a><a href="#hall">Gallery</a><a href="#practice">Practice</a><a href="#iisc">IISc</a><a href="#atelier">Atelier</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#works">Works</a><a href="#hall">Gallery</a><a href="#practice">Practice</a><a href="#iisc">IISc</a><a href="#lab">Lab</a><a href="#atelier">Atelier</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-tools">
       <button class="tool-btn" id="soundBtn" aria-pressed="false" title="Sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">Sound off</span></button>
@@ -1403,10 +1444,92 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </section>
 
+<!-- LAB: research and side projects -->
+<section class="dark sec lx" id="lab">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">Sheet 05 · Lab</span><h2 class="display split">Code &amp; <em>research</em></h2></div>
+    <p class="lx-lede rv">Since joining IISc, Shubham has started building his own tools: a research workflow for reusing solar panels in walls, a building-model viewer you steer with your hands, an exam-practice app and an AI agent that hunts for internships every morning. He sets the brief, makes the design and engineering calls and tests the results; the code is written with AI as a coding partner.</p>
+
+    <article class="lx-research rv">
+      <div class="lx-copy">
+        <span class="lx-tag"><i class="lx-dot" aria-hidden="true"></i>Current research · M.Tech, IISc</span>
+        <h3>AI-optimised second-life solar walls</h3>
+        <p class="lx-sub">Reusing retired solar panels as building walls: AI-assisted design for thermal comfort and life-cycle energy in Indian climates</p>
+        <p class="lx-body">India’s first big wave of solar panels will retire over the coming decades. Many will still be physically sound, but recycling them is hard and costly. This research asks whether a retired panel can work as the outer skin of a wall, and what has to sit behind it to keep the room comfortable.</p>
+        <ol class="lx-steps">
+          <li><span><b>Physics.</b> Hour-by-hour heat flow through every layer of the wall, for cities across India’s climate zones and for each wall orientation.</span></li>
+          <li><span><b>Life cycle.</b> Embodied and operational energy and carbon over the wall’s whole life, following EN 15978.</span></li>
+          <li><span><b>AI.</b> A surrogate model trained on simulated designs, then a multi-objective search (NSGA-II) for the best balance of comfort, life-cycle energy and cost.</span></li>
+        </ol>
+        <p class="lx-note">Work in progress. The images come from an early in-browser prototype of the workflow; detailed simulation and validation are the next stage.</p>
+        <ul class="lx-chips" aria-label="Methods"><li>Building physics</li><li>Thermal comfort</li><li>Life cycle assessment</li><li>Machine learning</li><li>Optimisation</li></ul>
+      </div>
+      <div class="lx-media">
+        <figure><img src="lab/pv-wall-section.webp" width="1200" height="764" alt="Prototype tool: a test house clad in reused solar panels, with the wall pulled apart into its layers (panel, vented cavity, AAC block, plaster), each coloured by its temperature at 3:30 pm" loading="lazy" data-lb data-cap="Prototype · a reused-panel wall pulled apart into its layers, each coloured by its temperature at 3:30 pm"><figcaption class="cap">Prototype · wall layers coloured by temperature, 3:30 pm</figcaption></figure>
+        <figure><img src="lab/pv-pareto.webp" width="1300" height="500" alt="Scatter chart from the prototype AI optimiser: grey dots are simulated wall designs and red dots form the front of best trade-offs between yearly discomfort and life-cycle energy" loading="lazy" data-lb data-cap="Prototype AI optimiser · each dot is a wall design; the red front is the best trade-off between comfort and life-cycle energy"><figcaption class="cap">AI optimiser · the red front is the best trade-off</figcaption></figure>
+      </div>
+    </article>
+
+    <div class="lx-grid">
+      <article class="lx-card rv">
+        <figure><img src="lab/bim-site.webp" width="1140" height="712" alt="BIM Gesture Viewer showing Shubham's HIG apartment model with a Mangalore-tile roof, rooftop solar panels, solar water heater, garden, pond and compound wall" loading="lazy" data-lb data-cap="BIM Gesture Viewer · his HIG apartment model with the generated roof, rooftop solar and garden"></figure>
+        <div class="lx-thumbs">
+          <img src="lab/bim-explode.webp" width="940" height="588" alt="Exploded view: roof with solar, walls, furniture and site elements pulled apart" loading="lazy" data-lb data-cap="Explode · two hands apart pull the building apart floor by floor">
+          <img src="lab/bim-services.webp" width="1200" height="750" alt="Building services view: colour-coded electrical, solar, HVAC, water, drainage, rainwater and fire systems with a clash-check panel" loading="lazy" data-lb data-cap="Services · eight schematic systems, clash check and automatic re-routing">
+          <img src="lab/bim-select.webp" width="1200" height="750" alt="Hologram mode with the roof selected and its element details and materials listed" loading="lazy" data-lb data-cap="Hologram · point and hold to select an element and read its data">
+        </div>
+        <div class="lx-in">
+          <span class="lx-tag">Side project · BIM + computer vision</span>
+          <h3>BIM Gesture Viewer</h3>
+          <p class="lx-body">Steer a building model with your hands through an ordinary laptop webcam. Hand tracking reads 21 points on each hand and turns them into gestures; pick any element to read its IFC data and materials.</p>
+          <p class="lx-body">His own SketchUp HIG apartment opens with a real material palette, a Mangalore-tile roof with rooftop solar, rainwater harvesting, a garden and a services view of eight schematic systems with an automatic clash check. Any IFC file, such as a Revit export, also opens.</p>
+          <dl class="lx-gest">
+            <div><dt>Open hand</dt><dd>Orbit</dd></div>
+            <div><dt>Pinch</dt><dd>Zoom</dd></div>
+            <div><dt>Point and hold</dt><dd>Select</dd></div>
+            <div><dt>Two hands apart</dt><dd>Explode floors</dd></div>
+            <div><dt>Fist</dt><dd>Pause</dd></div>
+          </dl>
+          <ul class="lx-chips" aria-label="Built with"><li>three.js</li><li>MediaPipe</li><li>web-ifc</li><li>IFC / BIM</li></ul>
+          <div class="lx-foot"><a class="btn" href="bim-gesture-viewer/" target="_blank" rel="noopener">Try it live <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 11l6-6M6 5h5v5"/></svg></a><span class="lx-status">Webcam optional · mouse works too · nothing is uploaded</span></div>
+        </div>
+      </article>
+
+      <article class="lx-card rv">
+        <figure><img src="lab/jee-exam.webp" width="1200" height="750" alt="JEEPrepAI exam console: a chemistry question with four options, a countdown timer, and a colour-coded question palette" loading="lazy" data-lb data-cap="JEEPrepAI · the NTA-style exam console during a mini mock"></figure>
+        <div class="lx-thumbs">
+          <img src="lab/jee-result.webp" width="1200" height="750" alt="JEEPrepAI result page: 55 out of 60, estimated percentile and rank, and accuracy by subject" loading="lazy" data-lb data-cap="Result · score, estimated percentile and accuracy by subject">
+          <img src="lab/jee-dashboard.webp" width="1200" height="750" alt="JEEPrepAI dashboard with tests taken, best score, a score trend chart and weak chapters" loading="lazy" data-lb data-cap="Dashboard · score trend and weak chapters across attempts">
+          <img src="lab/jee-notebook.webp" width="1200" height="750" alt="JEEPrepAI mistake notebook listing wrong answers with the correct option and a reason to tag" loading="lazy" data-lb data-cap="Notebook · every wrong answer saved for revision">
+        </div>
+        <div class="lx-in">
+          <span class="lx-tag">Side project · EdTech</span>
+          <h3>JEEPrepAI</h3>
+          <p class="lx-body">Mock tests for JEE Main aspirants on a screen that looks and behaves like the NTA exam console: timer, question palette, mark for review and the real +4 / −1 marking. Every attempt ends with a score, an estimated percentile, subject and chapter accuracy, and a notebook of mistakes to revise.</p>
+          <p class="lx-body">An AI tutor that hints before it answers and a 7-day plan written from each result are part of the full version; they are switched off in the public demo.</p>
+          <ul class="lx-chips" aria-label="Built with"><li>JavaScript</li><li>KaTeX</li><li>Claude API</li><li>Next.js (planned)</li></ul>
+          <div class="lx-foot"><a class="btn" href="jeeprepai/" target="_blank" rel="noopener">Try the demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 11l6-6M6 5h5v5"/></svg></a><span class="lx-status">Prototype · progress stays in your browser</span></div>
+        </div>
+      </article>
+      <article class="lx-card lx-wide rv">
+        <div class="lx-in">
+          <span class="lx-tag">Automation · AI agent</span>
+          <h3>Daily internship agent</h3>
+          <p class="lx-body">A scheduled AI agent that runs every morning before 9 am. It checks about 30 institutes, think tanks, government schemes and job boards for summer 2027 openings in sustainability, buildings and LCA, updates a live tracker, adds new deadlines to Google Calendar and emails a short digest.</p>
+          <p class="lx-body">The tracker sorts openings by what needs action first, plots a deadline runway to the May start, estimates how crowded each programme is and links straight to each application.</p>
+          <ul class="lx-chips" aria-label="Built with"><li>Claude scheduled agent</li><li>Web research</li><li>Google Calendar</li><li>Gmail</li></ul>
+          <div class="lx-foot"><span class="lx-status">Running daily since December 2026</span></div>
+        </div>
+        <figure><img src="lab/agent-tracker.webp" width="1300" height="551" alt="The internship tracker: summer 2027 internships in sustainability, buildings and LCA, with a deadline runway chart from December to the May start" loading="lazy" data-lb data-cap="The tracker the agent updates each morning"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ATELIER -->
 <section class="paper sec" id="atelier">
   <div class="wrap">
-    <div class="sec-head"><span class="idx">Sheet 05 · Atelier</span><h2 class="display split">Beyond <em>the drawing board</em></h2></div>
+    <div class="sec-head"><span class="idx">Sheet 06 · Atelier</span><h2 class="display split">Beyond <em>the drawing board</em></h2></div>
     <div class="atelier">
       <div class="rv">
         <p class="desc lead">Graphite and charcoal portraits, acrylic paintings and wall art sit alongside the architecture, along with the certificates, workshops and recognition gathered on the way.</p>
@@ -1422,7 +1545,7 @@ html.lenis,html.lenis body{height:auto}
 <!-- CONTACT -->
 <section class="dark contact glow" id="contact">
   <div class="wrap">
-    <p class="eyebrow">Sheet 06 · Contact</p>
+    <p class="eyebrow">Sheet 07 · Contact</p>
     <h2 class="display split" style="margin-top:18px">Let’s <em>talk</em> design.</h2>
     <dl class="c-grid">
       <div><dt>Email</dt><dd><a href="mailto:suryashubham24@gmail.com">suryashubham24@gmail.com</a><button class="copy" data-copy="suryashubham24@gmail.com">Copy</button></dd></div>
@@ -1459,7 +1582,7 @@ html.lenis,html.lenis body{height:auto}
     <button class="ai-ib" id="aiClose" aria-label="Close guide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   </div>
   <div class="ai-log" id="aiLog" aria-live="polite"></div>
-  <div class="ai-chips" id="aiChips"><button type="button">Who is Shubham?</button><button type="button">Tell me about Anant</button><button type="button">What did he do at L&amp;T?</button><button type="button">Is solar cheaper than coal?</button><button type="button">Explain the boiling experiment</button><button type="button">How can I contact him?</button></div>
+  <div class="ai-chips" id="aiChips"><button type="button">Who is Shubham?</button><button type="button">Tell me about Anant</button><button type="button">What did he do at L&amp;T?</button><button type="button">What is his current research?</button><button type="button">Is solar cheaper than coal?</button><button type="button">Explain the boiling experiment</button><button type="button">How can I contact him?</button></div>
   <form class="ai-f" id="aiForm">
     <label class="sr" for="aiInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question</label>
     <input id="aiInput" autocomplete="off" placeholder="Ask about a project, skill or study…">

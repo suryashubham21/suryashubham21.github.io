@@ -159,7 +159,7 @@ function sel(b){ const t=b.previousElementSibling; const r=document.createRange(
 /* =================== NAV + WIPE TRANSITION =================== */
 const nav=$('#nav'), prog=$('#progress'), menuBtn=$('#menuBtn'), links=$('#navlinks'), wipe=$('#wipe');
 menuBtn.onclick=()=>{ const o=links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',o); menuBtn.textContent=o?'Close':'Menu'; };
-const SHEETS=['top','about','works','anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors','hall','practice','iisc','atelier','contact'];
+const SHEETS=['top','about','works','anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors','hall','practice','iisc','lab','atelier','contact'];
 function go(id){
   const el=document.getElementById(id); if(!el) return;
   links.classList.remove('open'); menuBtn.setAttribute('aria-expanded',false); menuBtn.textContent='Menu';
@@ -200,7 +200,7 @@ if(!RM){
 } else { $$('.split,.rv,.plate').forEach(e=>e.classList.add('lit')); }
 
 /* =================== SECTION ENTER (sound + tips) =================== */
-const order=['about','works','anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors','hall','practice','iisc','atelier','contact'];
+const order=['about','works','anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors','hall','practice','iisc','lab','atelier','contact'];
 let lastSec=null;
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id; if(id!==lastSec){ lastSec=id; const i=order.indexOf(id); if(i>=0) sound('chime',i); } } }),{rootMargin:'-45% 0px -50% 0px'});
 order.forEach(id=>{const el=document.getElementById(id); if(el) secIO.observe(el);});
@@ -209,7 +209,7 @@ order.forEach(id=>{const el=document.getElementById(id); if(el) secIO.observe(el
 const scrubs=$$('[data-scrub]'), sm=(a,b,v)=>{ const t=Math.min(1,Math.max(0,(v-a)/(b-a))); return t*t*(3-2*t); };
 const pars=$$('[data-par]'), stencil=$('#stencil'), marqs=$$('.marq-t'); let mx=0,my=0,lastY=scrollY,vel=0,mo=0;
 addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;},{passive:true});
-const navIds=['about','works','hall','practice','iisc','atelier','contact'], workIds=['anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors'];
+const navIds=['about','works','hall','practice','iisc','lab','atelier','contact'], workIds=['anant','internship','nexora','intellion','working-drawings','miscellaneous','interiors'];
 function frame(){
   const y=scrollY, h=root.scrollHeight-innerHeight;
   prog.style.transform=`scaleX(${h>0?y/h:0})`; nav.classList.toggle('solid',y>40);
