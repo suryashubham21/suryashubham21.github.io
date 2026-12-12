@@ -15,8 +15,8 @@ My architecture and sustainability portfolio. I studied architecture at MANIT Bh
 - **IISc research**: course sheets on concrete technology, design of experiments, renewable energy and wastewater, turned into interactive charts
 - **Lab**: research and side projects
   - **Current research**: AI-optimised second-life solar walls (reusing retired solar panels as building walls), shown with images from an early prototype
-  - **BIM Gesture Viewer**: steer a building model with hand gestures through a webcam. Live demo: https://suryashubham21.github.io/bim-gesture-viewer/
-  - **JEEPrepAI**: JEE Main mock tests on an NTA-style exam console. Live demo: https://suryashubham21.github.io/jeeprepai/
+  - **BIM Gesture Viewer**: steer a building model with hand gestures through a webcam. Live demo: https://suryashubham21.github.io/bim-gesture-viewer/ · Code: https://github.com/suryashubham21/bim-gesture-viewer
+  - **JEEPrepAI**: JEE Main mock tests on an NTA-style exam console. Live demo: https://suryashubham21.github.io/jeeprepai/ · Code: https://github.com/suryashubham21/jeeprepai
   - **Daily internship agent**: a scheduled AI agent that scans openings each morning and updates a tracker, my calendar and an email digest
 - **Atelier**: sketches, paintings and wall art
 - **Studio Guide**: a small Q&A helper that answers questions about my work
