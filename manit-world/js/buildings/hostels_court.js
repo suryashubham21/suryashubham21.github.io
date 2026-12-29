@@ -1,0 +1,38 @@
+// Hostels 9 and 11, the pink ones: linked square courts, salmon towers at the corners, pale room wings behind a white grid of frames.
+import {Kit,site,rect,poly,mass,parts,skin,shed,fl,rng} from './ho_kit.js';
+import {follow,gy} from './ho_red.js';
+const PK='plaster#e6a99d',PK2='plaster#d29185',WH='plaster#f6f3ee',S={pl:.5,fh:3.25,n:4},H=fl(S,4),H3=fl(S,3),dark='glass#2b3640',RF='concrete#a8a199';
+const P={
+  /** Room wing: white frame grid in front of a shaded recess with windows. */
+  grid(k,f,A){const L=f.L,n=Math.max(1,Math.round(L/3.4)),p=L/n,N=A.n,D=.75;if(L<1.6){skin(k,PK,f);return}const y0=Math.max(f.y0,-.5),top=A.h+A.par;k.quad('plaster#d9cfcb',[0,y0,-D],[L,y0,-D],[L,A.h,-D],[0,A.h,-D]);
+    for(let q=0;q<N;q++){const y=fl(S,q);if(y<f.y0-.3)continue;k.boxAB(WH,0,y-.28,-D,L,y+.02,.06,{skip:'klr'});k.boxAB(q?WH:PK,0,y+.02,-.14,L,y+.85,0,{skip:'bklr'});for(let i=0;i<n;i++){k.quad(dark,[i*p+.42,y+.95,-D+.02],[(i+1)*p-.42,y+.95,-D+.02],[(i+1)*p-.42,y+2.55,-D+.02],[i*p+.42,y+2.55,-D+.02])}
+      k.lod('mid',()=>{for(let i=0;i<n;i++)for(const u of[.42,p/2-.03,p-.47])k.boxAB('paint#ddd9d2',i*p+u,y+.95,-D+.02,i*p+u+.05,y+2.55,-D+.07,{skip:'tbk'});k.boxAB('paint#ddd9d2',0,y+2,-D+.02,L,y+2.05,-D+.06,{skip:'klr'})})}
+    if(f.y0<0)k.quad(PK,[0,y0,0],[L,y0,0],[L,S.pl-.28,0],[0,S.pl-.28,0]);k.boxAB(WH,0,A.h-.3,-D,L,top,.06,{skip:'klrt'});for(let i=0;i<=n;i++){const x=Math.min(L-.3,Math.max(0,i*p-.15));k.boxAB(WH,x,y0,-D,x+.3,A.h-.28,.08,{skip:'ktb'})}},
+  /** Salmon tower: plain, one column of small windows. */
+  pink(k,f,A){skin(k,PK,f);const L=f.L,n=L>7.5?2:L>2.6?1:0;for(let q=0;q<A.n;q++)for(let i=0;i<n;i++){const y=fl(S,q)+1,x=L*(i+.5)/n;if(y<f.y0+.2)continue;k.boxAB(PK2,x-.62,y-.1,0,x+.62,y-.02,.1,{skip:'k'});k.quad(dark,[x-.5,y,.015],[x+.5,y,.015],[x+.5,y+1.25,.015],[x-.5,y+1.25,.015]);k.lod('mid',()=>{for(const a of[-.5,-.03,.45])k.boxAB('paint#e3ded7',x+a,y,.015,x+a+.05,y+1.25,.05,{skip:'ktb'})})}k.boxAB(PK2,0,A.h-.1,0,L,A.h+.08,.07,{skip:'k'})},
+  /** Low mess wing with a wide window band. */
+  mess(k,f,A){skin(k,WH,f);const L=f.L,n=Math.max(1,Math.round(L/3.6)),p=L/n;if(L>2&&f.y0<1)for(let i=0;i<n;i++){k.quad(dark,[i*p+.3,1.4,.015],[(i+1)*p-.3,1.4,.015],[(i+1)*p-.3,2.9,.015],[i*p+.3,2.9,.015]);k.lod('mid',()=>{for(const a of[.3,p/2-.03,p-.35])k.boxAB('paint#e8e4dd',i*p+a,1.4,.015,i*p+a+.05,2.9,.06,{skip:'ktb'})})}k.boxAB(PK,0,-.4,0,L,.5,.05,{skip:'kb'});k.boxAB(WH,0,A.h-.35,0,L,A.h-.1,.55,{skip:'k'})}};
+const w=(a,b,c,d,o)=>rect(a,b,c,d,o?.h||H,{n:o?.n||4,par:.8,wall:WH,cap:WH,roof:RF,f:'grid',...o}),t=(a,b,c,d,o)=>rect(a,b,c,d,H+.9,{n:4,par:.5,wall:PK,cap:PK2,roof:RF,f:'pink',...o}),m=(a,b,c,d,h=4.6)=>rect(a,b,c,d,h,{n:1,par:.6,wall:WH,cap:WH,roof:'concrete#c9c3b8',f:'mess'});
+const wing=p=>poly(p,H3,{n:3,par:.8,wall:WH,cap:WH,roof:'concrete#bcb5ab',f:'grid'});
+export default async function build(W){parts(W);W.claim('r5380286','r5380285');
+  {const s=site('r5380286'),k=new Kit(W,'hostel9',{at:s.c,rot:-2.3361,y:s.base});
+    mass(k,[w(-19,30.8,10.5,38.6),t(-26.6,30.8,-19,39.5),t(10.5,30.3,19.9,38.9),w(-25.7,10.4,-10.2,30.8),w(2.8,9,15.5,30.3),w(-26.2,-13.7,2.8,10.4),w(2.8,-1,15.2,9),w(15.2,-.6,35.5,8.6),w(35.5,4.6,46.4,31),t(34.2,31,46.8,38.8),t(35.4,-5.8,46.2,4.6),w(2.4,-24,15,-1),w(-3,-31.3,42.4,-24),t(-26.4,-32,-12.1,-24),w(-26.4,-24,-14.2,-13.7),t(34.1,-24,45.1,-17.5),
+      m(-54.3,-20.8,-39.6,22.2),m(-39.6,-13.7,-26.2,10.5,5.2),wing([[42.4,-31.5],[55.2,-50.7],[66.6,-43.1],[52.9,-22.2]]),t(58,-47,65,-42.6,{h:H3+1.2,n:3})],P);
+    for(const[x,z]of[[-23,35],[40,35],[8,-28],[-20,-28],[-47,5]])k.prop('ho_tank',x,x===-47?4.6:Math.abs(x)>22||x===-20?H+.9:H,z);
+    k.sign(['HOSTEL NO. 9','छात्रावास क्रमांक 9'],-4,6.2,38.72,6,1.5,{bg:'#7c2f35',fg:'#fff',size:.62,far:300});
+    // paved drive, porch and the red-roofed cycle sheds
+    k.boxAB(PK,-9,3.3,38.6,1,3.75,43.4,{top:RF});for(const x of[-8.7,.3]){k.boxAB(WH,x,-.4,42.7,x+.45,3.3,43.15,{skip:'tb'});k.collide(x,42.7,x+.45,43.15,-.4,3)}k.boxAB('concrete#aaa396',-7,-.4,38.6,-1,.42,40.4,{skip:'b'});k.quad('paint#3d2d2b',[-6,.45,38.72],[-2,.45,38.72],[-2,2.9,38.72],[-6,2.9,38.72]);
+    sheds(W,[[267.7,993.6],[298.4,1021.8]],[-.678,.735],6.6,4);sheds(W,[[373,913.8],[401,944.4]],[-.74,.67],4.3,2);
+    // stepped stage between the two hostels, as in the aerial photo
+    stage(W,[371,1042]);
+    const g=new Kit(W,'court:walls',{at:[330,980],y:s.base});follow(W,g,g.toLocal([[245,993],[262,975],[303,932]]),{h:1.7});follow(W,g,g.toLocal([[245,993],[272,1027],[313,1070],[352,1072],[418,1062]]),{h:1.7});g.done();
+    W.addPlace({id:'hostel9',name:'Hostel 9',cat:'hostel',pos:[291.1,951.8],face:1.72,r:44,text:'Salmon towers mark the corners, pale room wings with white frames run between them around square courts.',facts:[['Storeys','4'],['For','boys']]});k.done()}
+  {const s=site('r5380285'),k=new Kit(W,'hostel11',{at:s.c,rot:-2.3236,y:s.base});
+    mass(k,[w(-24,-35.6,40.7,-26.1),t(-32.1,-35.7,-24,-25.8),t(40.7,-35.4,50,-21.7),w(-28.7,-25.8,-13.3,-5),w(.8,-26.1,14.7,-.5),w(-28.5,-5,.8,13.4),w(.8,-.5,15.3,29),w(-28.5,13.4,-17.2,29),t(-28.5,29,-9.5,38.6),w(8,28.5,35.4,37.2),t(-.2,29,8,37.6),t(35.4,22.2,47,37.2),w(14.8,-4.4,34.6,5.3),t(34.6,-4.4,46.9,11.3),
+      m(-57.5,-18.6,-43.6,4.3),m(-43.6,-5,-28.5,16.3,5.2),poly(Array.from({length:16},(_,i)=>[-46.6+Math.cos(i/16*6.2832)*10,14.6+Math.sin(i/16*6.2832)*10]),4.6,{n:1,par:.6,wall:WH,cap:WH,roof:'concrete#c9c3b8',f:'mess'}),wing([[46.9,-4.6],[63.8,-22.8],[71.9,-10.8],[53.8,6.9]]),t(64.4,-18,70,-12.4,{h:H3+1.2,n:3})],P);
+    for(const[x,z]of[[-23,34],[42,30],[10,-30],[-46,12]])k.prop('ho_tank',x,x===-46?4.6:x===10?H:H+.9,z);
+    k.sign(['HOSTEL NO. 11','छात्रावास क्रमांक 11'],21,6.2,37.32,6,1.5,{bg:'#7c2f35',fg:'#fff',size:.62,far:300});k.boxAB(PK,16,3.3,37.2,26,3.75,42,{top:RF});for(const x of[16.3,25.3]){k.boxAB(WH,x,-.4,41.3,x+.45,3.3,41.75,{skip:'tb'});k.collide(x,41.3,x+.45,41.75,-.4,3)}k.quad('paint#3d2d2b',[19,.45,37.32],[23,.45,37.32],[23,2.9,37.32],[19,2.9,37.32]);k.boxAB('concrete#aaa396',18,-.4,37.2,24,.42,39,{skip:'b'});
+    W.addPlace({id:'hostel11',name:'Hostel 11',cat:'hostel',pos:[409,914],face:.46,r:46,text:'The second of the pink pair, with a round-ended mess at its northern corner.',facts:[['Storeys','4'],['For','boys']]});k.done()}}
+function sheds(W,[a,b],n,gap,count){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ry=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=new Kit(W,'court:shed'+Math.round(a[0]),{at:c,rot:0}),r=rng(Math.round(a[0]));for(let i=0;i<count;i++){const x=n[0]*gap*i,z=n[1]*gap*i,y=gy(W,k,x,z);k.in(x,y,z,ry,()=>{shed(k,L,3.9,{m:'sheet#c9584a',h:2.4,rise:.4,post:'paint#8a8d8f',bay:4.5});for(let j=0;j<L/1.5;j++)if(r()<.45)k.prop(r()<.6?'ho_cycle':'ho_bike'+(r()*3|0),-L/2+1+j*1.5,0,0,Math.PI/2+(r()-.5)*.2)})}k.done()}
+/** Fan of paving with two low steps around its south-east edge. */
+function stage(W,c){const k=new Kit(W,'court:stage',{at:c,rot:-.82}),q=(r,a)=>[Math.sin(a)*r,Math.cos(a)*r],N=14,A=i=>-1.15+2.3*i/N,g=(x,z)=>gy(W,k,x,z);const base=Math.max(...[0,1,2,3,4,5,6].map(i=>g(...q(12,-1.1+i*.36))),g(0,-8))+.08;const fan=[[-9,-10],[9,-10],...Array.from({length:N+1},(_,i)=>q(13,-A(i)))];k.prism('concrete#b9b0a4',fan,base-2.5,base,{top:'paver#d9a99a',solid:false});k.floorPoly(fan,base);for(const[r0,r1,h]of[[13,14.2,.42],[14.2,15.4,.84]])for(let i=0;i<N;i++){k.prism('concrete#c3b9ab',[q(r0,A(i)),q(r1,A(i)),q(r1,A(i+1)),q(r0,A(i+1))],base-2.5,base+h);const m=(A(i)+A(i+1))/2,p=q((r0+r1)/2,m);k.in(p[0],0,p[1],m,()=>{k.floor(0,0,r1*2.3/N,r1-r0,base+h);if(r0>14)k.collide(-r1*1.15/N,.4,r1*1.15/N,.6,base-2,base+h)})}k.done()}

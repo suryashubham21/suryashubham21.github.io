@@ -1,0 +1,34 @@
+// The campus lake, the nalas and the two big lakes of the city.
+import * as THREE from 'three';
+import {inPoly,rng} from '../core/util.js';
+import {WU,hiQ,WATER_PARS,WATER_LIGHT,WATER_OUT} from './water.js';
+/** Water material. o: color, far (lakes of the city), plain (nalas), pool (shallow basin with a visible floor), amp (wave height factor), clear (absorption 1/m), foam.
+ *  On 'high' and 'ultra' it is the living water of water.js; below that, and for far and plain, the light version. */
+export function waterMat(W,o={}){const m=new THREE.MeshStandardMaterial({color:o.color||'#2c3a28',roughness:.07,metalness:0,transparent:!o.far,depthWrite:!!o.far});m.envMapIntensity=1.25;const t=new THREE.TextureLoader().load('tex/skynoise.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  const own=m.userData.water={uRf:{value:0},uB:{value:new THREE.Vector4(o.amp??1,o.clear??1.5,o.foam??1,0)}},rich=!o.far&&!o.plain;
+  if(rich){const set=()=>{const on=hiQ(W),nt=on?W.quality==='ultra'?9:6:undefined;if(m.defines.NT===nt)return;if(on){m.defines.HQ=1;m.defines.NT=nt;if(o.pool)m.defines.POOL=1}else{delete m.defines.HQ;delete m.defines.NT}m.needsUpdate=true};set();W.on('quality',set)}
+  m.onBeforeCompile=s=>{s.uniforms.uTime=W.mats.uni.uTime;s.uniforms.tN={value:t};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float depth;varying float vD;varying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvD=depth;vWp=(modelMatrix*vec4(position,1.)).xyz;');
+    if(rich&&hiQ(W)){Object.assign(s.uniforms,WU,own,{uRain:W.mats.uni.uRain,uNoise:W.mats.uni.uNoise});
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+WATER_PARS).replace('#include <lights_physical_pars_fragment>','#include <lights_physical_pars_fragment>'+WATER_LIGHT)
+      .replace('#include <normal_fragment_maps>','waves(vWp.xz,length(vViewPosition));normal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);')
+      .replace('#include <color_fragment>','{float sh=1.-smoothstep(.05,1.4,vD);diffuseColor.rgb=mix(diffuseColor.rgb*(.8+.4*texture2D(uNoise,vWp.xz*.011).g),vec3(.105,.082,.045),sh*.7);}')
+      .replace('#include <opaque_fragment>',WATER_OUT);return}
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vD;varying vec3 vWp;uniform float uTime;uniform sampler2D tN;float wv(vec2 p){float t=uTime;return texture2D(tN,p*.071+vec2(t*.011,t*.006)).b*.55+texture2D(tN,p.yx*.19-vec2(t*.017,-t*.013)).b*.3+texture2D(tN,p*.53+vec2(-t*.03,t*.027)).b*.15;}')
+    .replace('#include <normal_fragment_maps>',`{float cd=length(vViewPosition),a=mix(${o.far?'.9,.12':'.62,.10'},smoothstep(8.,260.,cd)),e=.35;float h0=wv(vWp.xz);vec3 n=normalize(vec3((h0-wv(vWp.xz+vec2(e,0.)))*a/e*2.2,1.,(h0-wv(vWp.xz+vec2(0.,e)))*a/e*2.2));normal=normalize((viewMatrix*vec4(n,0.)).xyz);}`)
+    .replace('#include <color_fragment>',o.far?'diffuseColor.rgb*=.8+.5*texture2D(tN,vWp.xz*.0021).b;':`float sh=1.-smoothstep(.05,1.5,vD);diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.5*texture2D(tN,vWp.xz*.013).b),vec3(.17,.125,.07),sh*.75);diffuseColor.a=smoothstep(.0,.16,vD)*mix(.5,.97,smoothstep(.05,1.1,vD));`)};m.customProgramCacheKey=()=>'water'+(o.far?1:0);return m}
+export function buildWater(W,L){const C=W.data.campus,T=W.terrain,mat=waterMat(W);W.mats.water=mat;W.waterMat=waterMat;
+  for(const l of C.lakes){const y=l.y,p=[],d=[],ix=[],id=new Map(),bb=[1e9,1e9,-1e9,-1e9];for(const q of l.p){bb[0]=Math.min(bb[0],q[0]);bb[1]=Math.min(bb[1],q[1]);bb[2]=Math.max(bb[2],q[0]);bb[3]=Math.max(bb[3],q[1])}
+    const s=5,f=v=>Math.floor(v/s)*s,V=(x,z)=>{const k=x+','+z;let i=id.get(k);if(i===undefined){i=p.length/3;id.set(k,i);p.push(x,y,z);d.push(y-T.height(x,z))}return i};
+    // a point belongs to the lake when the polygon or one of its neighbours is wet
+    const wet=(x,z)=>{for(const[a,b]of[[0,0],[10,0],[-10,0],[0,10],[0,-10]])if(inPoly(x+a,z+b,l.p))return true;return false};
+    for(let z=f(bb[1])-15;z<bb[3]+15;z+=s)for(let x=f(bb[0])-15;x<bb[2]+15;x+=s){if(!wet(x+2.5,z+2.5))continue;const h=[T.height(x,z),T.height(x+s,z),T.height(x,z+s),T.height(x+s,z+s)];if(Math.min(...h)>y)continue;const a=V(x,z),b=V(x+s,z),c=V(x,z+s),e=V(x+s,z+s);ix.push(a,c,b,b,c,e)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(p.map((_,i)=>i%3===1?1:0),3));g.setAttribute('depth',new THREE.Float32BufferAttribute(d,1));g.setIndex(ix);g.computeBoundingSphere();const m=new THREE.Mesh(g,mat);m.name='lake';m.renderOrder=1;m.receiveShadow=true;W.scene.add(m);L.lake={y,p:l.p}}
+  // nalas
+  {const p=[],d=[],n=[],ix=[];for(const s of C.streams){let prev=-1,yy=null;const pts=[];for(let i=0;i<s.p.length-1;i++){const a=s.p[i],b=s.p[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),inn=T.inside(a[0],a[1]),k=Math.max(1,Math.ceil(l/(inn?2.5:14)));for(let q=0;q<k;q++)pts.push([a[0]+(b[0]-a[0])*q/k,a[1]+(b[1]-a[1])*q/k,(b[0]-a[0])/l,(b[1]-a[1])/l])}
+      const hs=pts.map(q=>T.height(q[0],q[1])),sm=hs.map((_,i)=>{let a=0,c=0;for(let k=-4;k<=4;k++)if(hs[i+k]!==undefined){a+=hs[i+k];c++}return a/c});
+      pts.forEach((q,i)=>{if(L.lake&&inPoly(q[0],q[1],L.lake.p)){prev=-1;return}const inn=T.inside(q[0],q[1]);yy=Math.max(sm[i],hs[i])+(inn?.2:.5);const w=inn?2.6:5,k=p.length/3;for(const o of[-1,-.45,0,.45,1]){const x=q[0]-q[3]*o*w,z=q[1]+q[2]*o*w;p.push(x,yy,z);n.push(0,1,0);d.push(inn?Math.min(.55,yy-T.height(x,z)):Math.abs(o)===1?0:.5)}if(prev>=0)for(let j=0;j<4;j++)ix.push(prev+j,k+j,prev+j+1,prev+j+1,k+j,k+j+1);prev=k})}
+    // winding does not matter: seen from above only
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('depth',new THREE.Float32BufferAttribute(d,1));g.setIndex(ix);const mm=waterMat(W,{color:'#3a3a26',plain:true});mm.side=THREE.DoubleSide;const m=new THREE.Mesh(g,mm);m.name='nala';m.renderOrder=1;W.scene.add(m)}
+  // Shahpura and Kaliasot
+  if(W.data.city){const p=[],ix=[];for(const w of W.data.city.water){if(!w.y)continue;const q=w.p.slice(0,-1).map(a=>new THREE.Vector2(a[0],a[1])),i0=p.length/3;for(const a of q)p.push(a.x,w.y,a.y);for(const t of THREE.ShapeUtils.triangulateShape(q,[])){let[a,b,c]=t;const A=q[a],B=q[b],D=q[c];if((B.x-A.x)*(D.y-A.y)-(D.x-A.x)*(B.y-A.y)>0)[b,c]=[c,b];ix.push(i0+a,i0+b,i0+c)}}
+    if(ix.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(p.map((_,i)=>i%3===1?1:0),3));g.setAttribute('depth',new THREE.Float32BufferAttribute(new Float32Array(p.length/3).fill(4),1));g.setIndex(ix);const m=new THREE.Mesh(g,waterMat(W,{far:true,color:'#41525a'}));m.name='citylakes';m.frustumCulled=false;W.scene.add(m)}}}

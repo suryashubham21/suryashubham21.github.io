@@ -1,0 +1,54 @@
+// Workshops: long sky-blue sheet sheds with ridge ventilators, the older flat-roofed ranges beside them and two small blocks.
+// Plan metres, x east, z south. The west shed by the road is open: lathes, drills and fitting benches under steel trusses.
+import {Kit,site} from '../core/kit.js';
+import {rng} from '../core/util.js';
+import {Mir,Strip,gableRoof,flatRoof,defineProps} from './ac_util.js';
+const BL=['sheet#92dcf3','sheet#86d3ee','sheet#9be2f6'],CR='plaster#efe2c2',RD='stone#a9583f',ST='paint#6f7f86',G=.16;
+
+function props(W){const P=W.props,g='paint#4d7a68',d='paint#2c3032',s='steel#c3c7c8';
+  P.define('ac_lathe',k=>{for(const x of[-1,.85]){k.boxAB(g,x-.28,0,-.24,x+.28,.72,.24,{skip:'b'})}k.boxAB(g,-1.3,.72,-.26,1.2,.82,.26);k.boxAB(s,-.75,.82,-.14,1.18,.9,-.06);k.boxAB(s,-.75,.82,.06,1.18,.9,.14);k.boxAB(g,-1.3,.82,-.25,-.7,1.38,.25);k.boxAB(d,-1.22,1.0,.25,-.8,1.3,.27);for(let i=0;i<3;i++)k.boxAB(s,-1.18+i*.15,1.08,.27,-1.1+i*.15,1.16,.33);
+    k.stack.push(k.M.clone());k.M.multiply(new W.THREE.Matrix4().makeTranslation(-.7,1.12,0).multiply(new W.THREE.Matrix4().makeRotationZ(-Math.PI/2)));k.cyl(s,0,0,0,.15,.12,{seg:12});k.cyl(s,0,.12,0,.035,.95,{seg:8});k.M=k.stack.pop();k.boxAB(g,.75,.9,-.13,1.1,1.24,.13);k.bar(s,[.6,1.12,0],[.76,1.12,0],.03,6);k.boxAB(d,.0,.9,-.2,.34,1.0,.3);k.boxAB(s,.1,1.0,-.05,.24,1.12,.16);k.boxAB(d,-.02,.62,.26,.36,.92,.34);k.cyl(s,.17,.74,.36,.09,.02,{seg:10});k.bar(d,[-.7,.62,.3],[1.15,.62,.3],.018,5);k.boxAB(d,-1.3,1.38,-.2,-.72,1.42,.2);k.bar(ST,[.3,.9,-.25],[.3,1.75,-.2],.015,5);k.boxAB('lamp#fff1d0',.2,1.68,-.18,.4,1.76,.02);k.boxAB('steel#8f979a',-.7,.66,-.3,1.18,.72,.36)},{far:75,solid:[2.6,.7,1.4]});
+  P.define('ac_drill',k=>{k.boxAB(g,-.25,0,-.35,.25,.1,.35);k.cyl(s,0,.1,-.15,.06,1.8,{seg:10});k.boxAB(g,-.16,1.45,-.3,.16,1.95,.3);k.boxAB(d,-.14,1.95,-.32,.14,2.05,.2);k.cyl(s,0,1.15,.2,.03,.32,{seg:8});k.boxAB(s,-.2,.85,-.02,.2,.9,.38);k.bar(s,[.16,1.6,.2],[.42,1.45,.3],.014,5)},{far:75,solid:[.5,.7,1.9]});
+  P.define('ac_fitbench',k=>{const w='wood#8a6238';k.boxAB(w,-1.4,.78,-.55,1.4,.88,.55);for(const x of[-1.25,1.25])for(const z of[-.42,.42])k.boxAB(w,x-.06,0,z-.06,x+.06,.78,z+.06,{skip:'tb'});k.boxAB(w,-1.25,.25,-.42,1.25,.3,.42);for(const x of[-.9,0,.9])for(const z of[-.42,.42]){k.boxAB('paint#35506b',x-.09,.88,z-.09,x+.09,1.0,z+.09);k.boxAB('paint#35506b',x-.1,1.0,z-.12,x+.1,1.08,z-.03);k.boxAB('paint#35506b',x-.1,1.0,z+.03,x+.1,1.08,z+.12);k.bar(s,[x-.13,.98,z+(z>0?.16:-.16)],[x+.13,.98,z+(z>0?.16:-.16)],.01,4)}k.boxAB('steel#b5babc',.35,.88,-.1,.62,.92,.05);k.boxAB('paint#b3392c',-.6,.88,-.12,-.3,.96,.06)},{far:70,solid:[2.8,1.1,.9]});
+  P.define('ac_grinder',k=>{k.boxAB(g,-.14,0,-.14,.14,.85,.14);k.boxAB(g,-.16,.85,-.12,.16,1.1,.12);for(const x of[-.26,.2]){k.boxAB(d,x-.02,.84,-.16,x+.08,1.14,.1)}},{far:60,solid:[.6,.4,1.1]});
+  P.define('ac_rodrack',k=>{for(const x of[-1.3,1.3]){k.boxAB(ST,x-.03,0,-.3,x+.03,1.7,-.24);for(const y of[.4,.85,1.3])k.boxAB(ST,x-.03,y,-.3,x+.03,y+.05,.25)}for(const y of[.45,.9,1.35])for(let i=0;i<5;i++)k.boxAB('steel#9aa0a2',-1.5,y,-.2+i*.09,1.5,y+.05,-.15+i*.09)},{far:65,solid:[3,.6,1.7]})}
+
+export default async function build(W){defineProps(W);(W.noTrees||(W.noTrees=[])).push(...[58,68,78,88,98,108,118,128,138].map(z=>[195.6,z,7]),[121,92,8],[261,142,9],[164,124,17]);props(W);W.claim('b146','b145','b144','b113');const y=site('b146').base,k=new Kit(W,'workshops',{at:[0,0],y}),m=new Mir(k),r=rng(19);
+  /** Shed with its ridge along x. o.doors: list of [side,position], side 'w'|'e'|'n'|'s'. */
+  function shed(x0,z0,x1,z1,o={}){const h=o.h||4.8,rise=o.rise||(z1-z0)*.13,open=o.open,bay=5.05,mk=(a,b,side)=>{const L=b-a,n=Math.round(L/bay),p=L/n,op=[];const ds=(o.doors||[]).filter(d=>d[0]===side).map(d=>d[1]);for(let i=0;i<n;i++){const c=a+(i+.5)*p,dr=ds.find(q=>Math.abs(q-c)<p/2);if(dr!==undefined){op.push({x:c-a-1.9,y:.3+G,w:3.8,h:3.7,...(open===side?{void:true}:{})});continue}op.push({x:i*p+.95,y:1.75,w:p-1.9,h:2.15,win:{frame:'paint#f1efe8',mull:3,trans:3,glass:open?'glass#c6d8de':'glass#5d727b'}})}return[op,n,p,ds]};
+    const S=[[new Strip(m,'u',z0,-1),x0,x1,'n'],[new Strip(m,'u',z1,1),x0,x1,'s'],[new Strip(m,'v',x0,-1),z0,z1,'w'],[new Strip(m,'v',x1,1),z0,z1,'e']];
+    for(const[s,a,b,side]of S){const[op,n,p,ds]=mk(a,b,side);const fix=open===side?.35:-.3;s.wall(CR,a,b,0,fix,h,op.map(q=>({...q,y:q.y-.3-fix})),{inner:open?'plaster#f3ead6':undefined,t:.24});
+      for(let i=0;i<=n;i++){const c=a+i*p;s.box(RD,c-.28+(i?0:.28),0,-.3,c+.28-(i<n?0:.28),.24,h,{skip:'kbt'})}
+      for(let i=0;i<n;i++){const c=a+(i+.5)*p,d=ds.some(q=>Math.abs(q-c)<p/2);if(!d){s.box(RD,a+i*p,0,-.3,a+(i+1)*p,.1,1.05,{skip:'kb'});k.lod('fine',()=>{m.on(s.p(a+i*p+.95,.05),s.p(a+(i+1)*p-.95,.05),s.to,1.45,(q,l)=>q.quad('jaali#f6f4ec',[0,0,0],[l,0,0],[l,2.15,0],[0,2.15,0]))})}
+        else if(open!==side){s.box('paint#5f8fae',c-1.95,-.12,G,c+1.95,-.04,G+3.7,{skip:'kb'});k.lod('mid',()=>{for(let j=0;j<9;j++)s.box('paint#4f7c99',c-1.9+j*.46,-.04,G,c-1.86+j*.46,0,G+3.7,{skip:'kbt'});s.box(ST,c-2.2,0,G+3.7,c+2.2,.5,G+3.85)})}
+        else{for(const e of[-1,1])s.box('paint#5f8fae',c+e*3-1.05,.12,G,c+e*3+1.05,.2,G+3.7,{skip:'b'});s.box(ST,c-4.2,0,G+3.72,c+4.2,.3,G+3.86)}
+        if(d){s.box('concrete#b9b1a2',c-2.3,0,-.2,c+2.3,1.6,G-.02,{skip:'b'});const q=s.p(c,.9);k.push(q[0],0,q[1],Math.atan2(...s.to));k.ramp(0,0,4.4,1.8,0,G);k.pop()}}}
+    gableRoof(k,x0,z0,x1,z1,'x',h,rise,{ref:BL[o.c||0],under:open?'sheet#dfe9ec':'sheet#a9cfdd',gable:CR,over:.9,end:.7,vent:o.vent===false?0:BL[(o.c||0)+1]||BL[0],edge:'paint#3f9ac6'})}
+  shed(201.5,54.4,256.8,79.6,{c:0,doors:[['w',67],['s',215]]});
+  shed(129.2,80,189.6,103.9,{c:1,open:'w',doors:[['w',92]]});
+  shed(194,105.6,254.9,129.8,{c:0,doors:[['w',117.6],['s',240]]});
+  shed(267.3,123.4,328.4,156.4,{c:1,h:6.4,rise:3.6,doors:[['w',137],['e',143],['n',297]]});for(const[a,b,c,d]of[[274.8,119.9,283.6,123.4],[312.8,120.6,321.4,123.4],[274.9,156.4,283.4,158.5],[313,156.4,321,159]]){m.box(CR,a,b,-.3,c,d,3.4,{skip:'b',solid:true});m.box('concrete#c9bfae',a-.25,b-.25,3.4,c+.25,d+.25,3.55)}
+  // paved spine between the sheds, with a light covered walk
+  k.flat('paver#cfc3ae',[[190.6,54],[200.6,54],[200.6,104],[193.2,104],[193.2,142],[190.6,142]],.05,{walk:true});for(let z=56;z<104;z+=4.4)for(const x of[195.3,197.9])m.box(ST,x-.05,z-.05,0,x+.05,z+.05,3.1,{skip:'tb',solid:true});gableRoof(k,195,55.6,198.2,104,'z',3.1,.45,{ref:BL[2],over:.45,end:.2,gable:ST});
+  // ---- older flat-roofed ranges round the green yard
+  const old=(x0,z0,x1,z1,o={})=>{const h=o.h||3.9;for(const[a,b,L]of k.edges([[x0,z0],[x1,z0],[x1,z1],[x0,z1]])){const n=Math.max(1,Math.round(L/3.8)),p=L/n,op=[];for(let i=0;i<n;i++){if(L<4)continue;op.push((i*7+(L|0))%4===1?{x:i*p+p/2-.6,y:.45,w:1.2,h:2.2,door:{m:'wood#6b3f28'}}:{x:i*p+.75,y:1.35,w:p-1.5,h:1.4,win:{frame:'paint:frameBrown',mull:3,bars:5,glass:'glass#46565f',hood:{d:.5,m:'plaster#e4d5b0'}}})}k.wall(CR,a,b,-.3,h,op);k.onWall(a,b,0,()=>{for(let i=0;i<=n;i++)k.boxAB(RD,i*p-(i?.24:0),-.3,0,i*p+(i<n?.24:0),h,.16,{skip:'kbt'});k.boxAB('plaster#e4d5b0',-.3,h-.02,0,L+.3,h+.14,.55,{skip:'k'})})}flatRoof(m,CR,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],h+.12,{h:.5,deck:'concrete#b7ab9d'})};
+  old(128.2,110.6,138.9,153.5);old(139,142.8,193.6,153.6);old(288.2,68.2,314,85.6,{h:4.1});old(149.6,57,158.9,61.5,{h:3});
+  k.lod('mid',()=>{for(const[x,z]of[[131,150],[186,151],[291,71]])m.prop('ac_tank',x,k===0?0:(z===71?4.22:4.02),z)});
+  k.flat('grass#dfe6ba',[[139.6,104.6],[189,104.6],[189,142.4],[139.6,142.4]],.03);for(const[x,z]of[[145,112],[156,118],[168,113],[178,122],[150,132],[164,135],[181,136],[214,86],[228,92],[243,87],[212,98],[238,99]])m.prop('ac_tree',x,.02,z,[r(),r()-.5],{s:1+r()*.6});for(let i=0;i<4;i++)m.prop('stonebench',148+i*9,.03,125,[0,1]);
+  // red-tiled strip and the white path beside the big hall
+  k.flat('paver#d9775a',[[256.5,128],[266.6,128],[266.6,157],[256.5,157]],.05,{walk:true});
+  k.flat('paver#cfc3ae',[[115,89.6],[128.6,89.6],[128.6,94.4],[115,94.4]],.05,{walk:true});
+  k.push(129.15-.25,4.15,92,-Math.PI/2);k.sign(['\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e','CENTRAL WORKSHOP'],0,.75,.02,7.4,1.2,{bg:'#23468c',fg:'#fff',far:260});k.pop();
+  inside(W,k,m);k.done();
+  W.addPlace({id:'workshops',name:'Workshops',cat:'academic',pos:[119,92],face:Math.PI/2,r:32,text:'Every first-year batch meets fitting, turning and carpentry here, in long sheds with sky-blue sheet roofs and white lattice windows. The big door on the road side is open.',facts:[['Look for','Steel trusses, lathes, bench vices']],src:['https://www.manit.ac.in/']});
+  W.addAct({id:'workshop',title:'Work on a lathe',sub:'Central workshop, west shed',pos:[121,92],face:Math.PI/2})}
+
+function inside(W,k,m){const x0=129.4,x1=189.4,z0=80.2,z1=103.7,h=4.8,rise=23.9*.13,c=(80+103.9)/2,y=G;m.flat('concrete#b7b0a3',[[x0-.3,z0],[x1,z0],[x1,z1],[x0-.3,z1]],y,{walk:true});
+  k.lod('mid',()=>{for(let i=1;i<12;i++){const x=129.2+i*5.03,s='paint#59707c',Y=t=>h+rise*(1-Math.abs(t)/11.95)-.12;k.beam(s,[x,h-.1,z0],[x,h-.1,z1],.09,.12);for(const e of[-1,1]){k.beam(s,[x,h-.1,c+e*11.7],[x,h+rise-.15,c],.09,.12);for(const t of[3,6,9])k.beam(s,[x,h-.1,c+e*t],[x,Y(t),c+e*t],.06,.06);for(const[a,b]of[[0,3],[3,6],[6,9]])k.beam(s,[x,h-.1,c+e*b],[x,Y(a),c+e*a],.05,.05)}}for(const e of[-1,1])for(const t of[2.6,5.6,8.6])k.beam('paint#59707c',[x0,h+rise*(1-t/11.95)-.05,c+e*t],[x1,h+rise*(1-t/11.95)-.05,c+e*t],.06,.08)});
+  k.lod('inside',()=>{for(let i=0;i<6;i++)for(const z of[86.5,97.4]){m.bar('paint#333333',[134.5+i*9.6,h+.2,z],[134.5+i*9.6,h-.5,z],.01,4);m.box('paint#3d4a50',134.1+i*9.6,z-.25,h-.62,134.9+i*9.6,z+.25,h-.5);m.box('lamp#fff3d8',134.15+i*9.6,z-.2,h-.64,134.85+i*9.6,z+.2,h-.62)}
+    for(const z of[88.9,95])m.box('paint#e6c02f',x0+2,z-.05,y,x1-3,z+.05,y+.006,{skip:'b'});
+    for(let i=0;i<7;i++)m.prop('ac_lathe',137.5+i*4.6,y,84.4,[0,1]);for(let i=0;i<5;i++)m.prop('ac_drill',171.5+i*2.4,y,82,[0,1]);for(let i=0;i<3;i++)m.prop('ac_grinder',185,y,85+i*1.8,[-1,0]);
+    for(let i=0;i<8;i++)m.prop('ac_fitbench',137.6+i*5.2,y,98.6,[0,1]);m.prop('ac_rodrack',182,y,102.9,[0,-1]);m.prop('ac_rodrack',178,y,102.9,[0,-1]);for(let i=0;i<4;i++)m.prop('cupboard',132.2+i*1,y,102.9,[0,-1]);for(let i=0;i<3;i++)m.prop('stool',134+i*.8,y,87.4);m.prop('blackboard',188.95,y,96,[-1,0]);m.prop('desk',186.8,y,92,[-1,0]);m.prop('chair',187.6,y,92,[-1,0]);m.prop('dustbin',131,y,82,[1,0]);m.prop('watercooler',130.3,y,100.5,[1,0]);
+    m.prop('ac_notice',129.5,y,86.6,[1,0])});
+  m.on([129.48,99.6],[129.48,96],[1,0],y+2,(q,l)=>q.sign(['SAFETY FIRST','Goggles on. Sleeves rolled. Machine off before you measure.'],l/2,.4,.02,3.3,.8,{bg:'#f1c232',fg:'#1c1c1c',sizes:[.8,.34],far:45}));
+  W.anchor('workshop.lathe',Array.from({length:7},(_,i)=>m.spot(137.5+i*4.6,y,85.35,[0,-1])))}

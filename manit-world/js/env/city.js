@@ -1,0 +1,33 @@
+// Bhopal around the campus: about six thousand houses on their real plots, the sheet roofs of the settlement by MANIT Square,
+// and roof clutter. A handful of instanced meshes, windows drawn in the shader. No colliders.
+import * as THREE from 'three';
+import {landData} from './land_data.js';
+import {rng,inPoly} from '../core/util.js';
+const box=(()=>{const g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);const ix=[];for(let i=0;i<g.index.count;i+=6){if(i/6===3)continue;for(let k=0;k<6;k++)ix.push(g.index.getX(i+k))}g.setIndex(ix);g.deleteAttribute('uv');return g})();
+/** House walls: storey bands, windows, stained parapets; flat grey or tinted roofs. Per instance: colour and size through the matrix. */
+function houseMat(W){const m=new THREE.MeshStandardMaterial({roughness:.93});m.onBeforeCompile=s=>{s.uniforms.uNight=W.mats.uni.uNight;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vL,vS,vNl;varying float vR;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvS=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vL=position*vS;vNl=normal;vR=floor(fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.071)*256.)/256.;\n#endif');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vL,vS,vNl;varying float vR;uniform float uNight;float hh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}')
+    .replace('#include <color_fragment>',`#include <color_fragment>
+float cd=length(vViewPosition),win=0.,cell=0.;
+if(vNl.y>.5){diffuseColor.rgb=mix(vec3(.40,.38,.35),diffuseColor.rgb,.25+.35*step(.8,vR))*(.8+.3*hh(floor(vL.xz*.6)));vec2 e=min(vL.xz+vS.xz*.5,vS.xz*.5-vL.xz);diffuseColor.rgb*=.82+.3*step(min(e.x,e.y),.35);}
+else{float u=abs(vNl.x)>.5?vL.z+vS.z*.5:vL.x+vS.x*.5,w=abs(vNl.x)>.5?vS.z:vS.x,n=max(1.,floor(w/3.1)),cx=fract(u/w*n)-.5,fy=vL.y/3.1,fl=floor(fy),cy=fract(fy)-.52;cell=hh(vec2(floor(u/w*n)+floor(vR*256.+.5)*.125,fl+floor(vNl.x+.5)*3.+floor(vNl.z+.5)*7.)); // whole numbers only: interpolation noise must not reach the hash
+win=step(abs(cx),.21)*step(abs(cy),.21)*step(fl+.9,vS.y/3.1)*step(.18,cell);float ch=step(.24,cy)*step(cy,.29)*step(abs(cx),.3);float far=smoothstep(350.,1500.,cd);vec3 wall=diffuseColor.rgb*(.86+.2*hh(vec2(vR,2.)))*(1.-.16*smoothstep(.0,.6,1.-vL.y/1.2));wall*=1.-.10*step(abs(fract(fy+.02)-.02),.03);
+diffuseColor.rgb=mix(mix(wall,vec3(.05,.065,.075),win),mix(wall,vec3(.05,.065,.075),.15),far);diffuseColor.rgb*=1.+.18*ch*(1.-far);}`)
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uNight*mix(win,.09,smoothstep(350.,1500.,cd))*step(.55,cell)*vec3(1.,.72,.40)*1.1;')};m.customProgramCacheKey=()=>'cityhouse';return m}
+export default async function build(W){const C=W.data.city;if(!C)return;const L=landData(W),R=rng(808),T=W.terrain,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),U=new THREE.Vector3(0,1,0),V=new THREE.Vector3(),S=new THREE.Vector3(),low=W.quality==='low';
+  const wall=['#ece8de','#f2efe8','#e6dcc6','#e9d9b4','#dfe4e4','#e8c9ab','#d9c3a4','#f0e6d0','#d6b8a4','#c9d4d2','#e3bf9b','#f5f3ee','#cfc6b8','#e0b7a0'].map(c=>new THREE.Color(c)),SH=['#3f86c4','#5b9ccd','#2f6fae','#a9b2b6','#8d979c','#b9bfc0','#7a6a5c','#9c4f3a','#4a8f8a','#c4c1b6'].map(c=>new THREE.Color(c)),SW=['#b9a68c','#a8937a','#c9bda8','#8fa9b8','#c4a07c','#9a8f86','#b7c2c0'].map(c=>new THREE.Color(c));
+  // sort into four quarters so that the camera can skip what lies behind it
+  const quarter=()=>[[],[],[],[]],H=quarter(),B=quarter(),K=quarter(),q4=(x,z)=>(x>230?1:0)+(z>250?2:0);
+  const base=(x,z,w,d)=>Math.min(T.height(x-w/2,z-d/2),T.height(x+w/2,z-d/2),T.height(x-w/2,z+d/2),T.height(x+w/2,z+d/2));
+  // plots given only as centre and size are split into houses so that no block looks like a factory
+  for(const[x,z,w,d]of C.boxes){if(L.inside(x,z))continue;const k=q4(x,z),slum=L.slum&&inPoly(x,z,L.slum);if(slum)continue;const nx=Math.max(1,Math.round(w/13)),nz=Math.max(1,Math.round(d/15)),big=w*d>1500&&R()<.25;const a=big?1:nx,b=big?1:nz;
+    for(let i=0;i<a;i++)for(let j=0;j<b;j++){const ww=w/a-(a>1?.7:0),dd=d/b-(b>1?.7:0),X=x-w/2+(i+.5)*w/a,Z=z-d/2+(j+.5)*d/b,fl=big?3+(R()*3|0):R()<.12?1:R()<.62?2:R()<.93?3:4,h=fl*3.1+.9,y=base(X,Z,ww,dd)-.4;H[k].push([X,y,Z,ww,h+.4,dd,0,wall[R()*wall.length|0],.9+.16*R()]);
+      if(R()<.75)B[k].push([X+(R()-.5)*ww*.5,y+h+.4,Z+(R()-.5)*dd*.5,2.6+R()*1.6,2.4,3+R()*1.6,0,wall[R()*wall.length|0],.85]);if(!low&&R()<.55)K[k].push([X+(R()-.5)*ww*.7,y+h+.4,Z+(R()-.5)*dd*.7,1.2,1.45,1.2,0,new THREE.Color(R()<.75?'#1d1f22':'#e8e6de'),1])}}
+  // MANIT Square settlement: small rooms wall to wall under blue, grey and rusty sheets and tarpaulin
+  const sl=quarter(),sr=quarter();if(L.slum){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of L.slum){a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}const st=low?8.2:6.3;for(let z=b;z<d;z+=st)for(let x=a;x<c;x+=st){const X=x+(R()-.5)*2.4,Z=z+(R()-.5)*2.4;if(!inPoly(X,Z,L.slum)||L.inside(X-3,Z)||L.inside(X+3,Z)||L.inside(X,Z+4)||L.inside(X,Z-3)||L.dist(0,X,Z)>-2.6||(!L.clear(X,Z,2)&&R()<.0)||R()<.06)continue;
+      const w=st*(.72+.34*R()),e=st*(.7+.36*R()),two=R()<.2,h=two?5:2.5+R()*.6,y=base(X,Z,w,e)-.3,r=(R()-.5)*.35+(L.noise(X*.01,Z*.01)-.5)*1.6,k=q4(X,Z);sl[k].push([X,y,Z,w,h+.3,e,r,SW[R()*SW.length|0],.75+.3*R()]);if(R()<.9)sr[k].push([X,y+h+.3+.05,Z,w*1.07,.16,e*1.08,r,SH[Math.min(SH.length-1,R()*R()*SH.length|0)],.8+.35*R(),(R()-.5)*.035])}}
+  const hm=houseMat(W),plain=new THREE.MeshStandardMaterial({roughness:.8}),G=new THREE.Group();G.name='city';let tri=0;
+  const make=(rows,mat,nm,far)=>rows.forEach((l,k)=>{if(!l.length)return;const im=new THREE.InstancedMesh(box,mat,l.length),c=new THREE.Color(),X=new THREE.Quaternion(),ax=new THREE.Vector3(1,0,0);l.forEach((q,i)=>{Q.setFromAxisAngle(U,q[6]);if(q[9])Q.multiply(X.setFromAxisAngle(ax,q[9]));M.compose(V.set(q[0],q[1],q[2]),Q,S.set(q[3],q[4],q[5]));im.setMatrixAt(i,M);im.setColorAt(i,c.copy(q[7]).multiplyScalar(q[8]))});im.name='city:'+nm;im.computeBoundingSphere();im.receiveShadow=nm!=='clutter';im.castShadow=false;im.matrixAutoUpdate=false;tri+=l.length*10;if(far){const b=im.boundingSphere;W.lod(im,b.center.x,b.center.z,b.radius,far)}G.add(im)});
+  // walls and stair heads share one mesh per quarter, sheet roofs and tanks another
+  make(H.map((h,k)=>h.concat(B[k],sl[k])),hm,'houses');make(sr.map((h,k)=>h.concat(K[k])),plain,'roofs');W.scene.add(G);
+  if(W.test)console.warn('city',H.flat().length,sl.flat().length,'tris',tri)}

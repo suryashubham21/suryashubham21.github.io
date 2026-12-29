@@ -1,0 +1,41 @@
+// Sports and games. Puts a "Play" prompt at every pitch, court and table that the builders gave us, and friends who are already playing there.
+// Sounds used by all life modules (made in ui/audio.js): jump land step bell bat ball racket net bounce whistle cheer clap cup pour eat page pencil splash guitar tabla dog
+// peacock myna koel sparrow bird crowd templebell horn whoosh sweep shutter coin click
+import {cast,onReady,spots,hasAnchor,ahead} from './l_cast.js';
+import {cricket} from './l_cricket.js';
+import {penalties,dribble} from './l_goal.js';
+import {rally} from './l_rally.js';
+import {basketball,volleyball,track,gym,carrom} from './l_court.js';
+export default async function build(W){const C=cast(W),I=W.interact,gy=(x,z)=>W.terrain.height(x,z),day=(a,b)=>()=>W.time.h>=a&&W.time.h<b&&!W.player.mode&&W.weather.rain<.4;
+  W.games={};const act=(id,title,sub,p,face)=>W.addAct({id,title,sub,pos:[p[0],p[2]],face,y:p[1]});const use=(pos,label,fn,r=2.6,pri=.3)=>I.add({pos,r,label,priority:pri,act:fn});
+  onReady(W,()=>{
+    // ---- cricket: the big ground, and a friendly game on the LRC ground
+    const cr=spots(W,'cricket',[{pos:[51,814],face:0,l:20.12,boundary:75}])[0],ends=cr.stumps||[-10.06,10.06].map(s=>{const p=ahead(cr.pos,cr.face,s);return[p[0],gy(p[0],p[2]),p[2]]});
+    const main={id:'cricket',title:'Cricket, one over',a:ends[0],b:ends[1],R:(cr.boundary||75)-1};const p0=ahead(ends[0],cr.face,.6,1.6);p0[1]=W.physics.ground(p0[0],p0[2],ends[0][1]+.6);use(p0,'Bat for an over',()=>cricket(W,main));act('cricket','Bat an over on the cricket ground','Time your swing, clear the rope',p0,cr.face);W.games.cricket=()=>cricket(W,main);
+    {const a=[286,0,-104],b=[288,0,-85];a[1]=gy(a[0],a[2]);b[1]=gy(b[0],b[2]);const L={id:'cricket-lrc',title:'Evening cricket, LRC ground',a,b,R:40};// two brick stumps
+      if(W.people.thing)import('./l_hold.js').then(({merge,box,holdMat})=>{const T=W.THREE;for(const q of[a,b]){const m=new T.Mesh(merge([0,1,2].map(i=>[box(.24,.24,.12),i%2?'#a4492f':'#b5563a',[0,.12+i*.24,0]])),holdMat());m.position.set(q[0],q[1],q[2]);m.castShadow=true;W.scene.add(m);W.lod(m,q[0],q[2],1,160)}});
+      const p=[a[0]+1.5,a[1],a[2]+.6];use(p,'Join the evening cricket',()=>cricket(W,L));act('cricket-lrc','Evening cricket on the LRC ground','Brick stumps, tennis-ball rules',p,0);W.games.cricketLrc=()=>cricket(W,L);
+      for(const[x,z,an,h]of[[285.4,-102.8,'batStance','bat'],[288,-82,'ready',null],[270,-88,'ready',null],[300,-95,'ready',null],[284,-110,'keeper',null]])C.add({pos:[x,gy(x,z),z],face:Math.atan2(286-x,(an==='batStance'?-85:-104)-z),role:'sports',anim:an,hold:h,when:day(16,18.8),near:110})}
+    // ---- football
+    const ft=spots(W,'football',[{pos:[-18,532.3,407],face:0,w:62,l:96}])[0];if(!ft.w){ft.w=62;ft.l=96}{const g=ahead(ft.pos,ft.face,ft.l/2-13.5);g[1]=gy(g[0],g[2]);const m=ahead(ft.pos,ft.face,2,0);m[1]=gy(m[0],m[2]);use(g,'Take five penalties',()=>penalties(W,ft),3.2);use(m,'Play with the football',()=>dribble(W,ft),4);act('penalties','Penalty shoot-out','Five kicks against the keeper',g,ft.face);act('football','Dribble and shoot on the football ground','Two goals, one ball',m,ft.face);W.games.penalties=()=>penalties(W,ft);W.games.football=()=>dribble(W,ft);
+      for(let i=0;i<6;i++){const p=ahead(ft.pos,ft.face,-20+i*5,(i%2?1:-1)*(6+i*2));C.add({pos:[p[0],gy(p[0],p[2]),p[2]],face:ft.face+i,role:'sports',anim:i%3===2?'fold':'ready',when:day(16.5,18.9),near:120})}}
+    // ---- basketball
+    const bb=spots(W,'basketball',[{pos:[159,533.1,415],face:0,w:15,l:28}]);bb.forEach((c,i)=>{const p=ahead(c.pos,c.face,8.4);use(p,'Shoot some hoops',()=>basketball(W,c),3.4);const q=ahead(c.pos,c.face,-8.4);use(q,'Shoot some hoops',()=>basketball(W,c),3.4);if(i===0)act('basketball','Basketball free throws','Hold, aim for the mark, let go',p,c.face);for(let j=0;j<3;j++){const n=ahead(c.pos,c.face,(j-1)*3-2,(j-1)*4.5);C.add({pos:n,face:c.face+Math.PI*(j%2),role:'sports',anim:j?'ready':'dribble',when:day(17,20.5),near:90})}});W.games.basketball=()=>basketball(W,bb[0]);
+    // ---- volleyball
+    const vb=spots(W,'volleyball',[{pos:[121.4,532.95,410.5],face:0,w:9,l:18}])[0];{const p=ahead(vb.pos,vb.face,4.5);p[1]=gy(p[0],p[2]);use(p,'Play volleyball',()=>volleyball(W,vb),3.6);act('volleyball','Volleyball: spike around','Your friends set, you finish',p,vb.face+Math.PI);W.games.volleyball=()=>volleyball(W,vb);for(let j=0;j<4;j++){const n=ahead(vb.pos,vb.face,j<2?-3-j*3:3+(j-2)*3,j%2?2.5:-2);C.add({pos:[n[0],gy(n[0],n[2]),n[2]],face:vb.face+(j<2?0:Math.PI),role:'sports',anim:'ready',when:day(17,19.5),near:90})}}
+    // ---- racket sports
+    const rk=(name,kind,label,off,fb,t,sub)=>{const l=spots(W,name,fb);l.forEach((c,i)=>{for(const s of[1,-1]){const p=ahead(c.pos,c.face,s*off);use(p,label,()=>rally(W,kind,c),kind==='tt'?1.2:2.6)}if(i===0)act(kind,t,sub,ahead(c.pos,c.face,off),c.face+Math.PI);else if(i===1&&off)for(const s of[1,-1]){const p=ahead(c.pos,c.face,s*off);C.add({pos:p,face:c.face+(s>0?Math.PI:0),role:'sports',anim:'ready',hold:{tt:'paddle',badminton:'shuttler',tennis:'racket'}[kind],when:day(6,21),near:60}).swings=true}});if(l[0])W.games[kind]=()=>rally(W,kind,l[0])};
+    rk('badminton','badminton','Play badminton',3.4,[{pos:[58.6,533.98,492],face:0}],'Badminton in the sports hall','First to seven');
+    rk('tt','tt','Play table tennis',1.95,[],'Table tennis','First to seven');
+    rk('tennis','tennis','Play tennis',10.4,[{pos:[160.8,532.8,354.7],face:0}],'Tennis on the blue courts','One game, 15, 30, 40');
+    if(hasAnchor(W,'hostel.tt')){const c=spots(W,'hostel.tt')[0];for(const s of[1,-1])use(ahead(c.pos,c.face,s*1.95),'Play table tennis',()=>rally(W,'tt',c),1.3)}
+    // ---- athletics
+    const tr=W.anchors.track;if(tr?.pts){const s=tr.start?.pos||[tr.pts[0][0],gy(...tr.pts[0]),tr.pts[0][1]];use(s,'Run a lap of the track',()=>track(W,tr),4);act('track','Run a lap on the athletics track','Against three runners and the clock',s,tr.start?.face||0);W.games.track=()=>track(W,tr);for(let i=0;i<2;i++){const j=C.add({pos:[tr.pts[i*9][0],gy(...tr.pts[i*9]),tr.pts[i*9][1]],role:'sports',near:130,when:()=>(W.time.h>5.4&&W.time.h<8.5||W.time.h>17&&W.time.h<20)&&W.player.mode?.name!=='track'});j.k=i*9;j.always=true;j.update=(a,dt)=>{if(a.d>200&&!a.person){a.d=Math.hypot(a.x-W.player.pos.x,a.z-W.player.pos.z);return}const t=tr.pts[(a.k+1)%tr.pts.length],dx=t[0]-a.x,dz=t[1]-a.z,d=Math.hypot(dx,dz);if(d<1){a.k=(a.k+1)%tr.pts.length;return}const v=i?3.4:4.6;a.x+=dx/d*v*dt;a.z+=dz/d*v*dt;a.y=W.physics.ground(a.x,a.z,a.y+.5);a.face=Math.atan2(dx,dz);a.anim='run';a.speed=v}}}
+    // ---- gym
+    const gm=spots(W,'gym',[]);const LB={bench:'Bench press',squat:'Do squats',dumbbells:'Lift dumbbells',cable:'Shoulder press',mat:'Do push-ups'};gm.forEach((s,i)=>{if(!s.kind||!LB[s.kind])return;use(s.pos,LB[s.kind],()=>gym(W,s),1.3)});{const s=gm.find(q=>q.kind==='dumbbells')||gm.find(q=>LB[q.kind]);if(s){act('gym','Ten reps in the gym','Bench, squats, dumbbells or push-ups',s.pos,s.face);W.games.gym=()=>gym(W,s)}const o=gm.filter(q=>LB[q.kind]&&q!==s);o.slice(0,3).forEach((q,i)=>{if(q.kind==='mat')return;C.add({pos:ahead(q.pos,q.face,.1,.9),face:q.face,role:'sports',anim:'curl',hold:'dumbbell',when:day(6,21.5),near:30})})}
+    // ---- carrom in the hostel common room
+    const ca=spots(W,'hostel.carrom',spots(W,'hostel.lobby',[]).map(s=>({pos:ahead(s.pos,s.face,0,1.4),face:s.face})))[0];if(ca){const c=ahead(ca.pos,ca.face,.85);if(!hasAnchor(W,'hostel.carrom')&&W.props){W.props.define('l_carrom',k=>{k.boxAB('wood#4a2d18',-.44,.70,-.44,.44,.785,.44);for(const x of[-.36,.36])for(const z of[-.36,.36])k.boxAB('paint#5b5f63',x-.02,0,z-.02,x+.02,.72,z+.02)},{far:45,solid:[.9,.9,.8]});W.props.put('l_carrom',c[0],ca.pos[1],c[2],ca.face)}
+      use(ca.pos,'Play carrom',()=>carrom(W,ca),1.6,.6);act('carrom','Carrom in the hostel common room','First to nine, the queen counts three',ca.pos,ca.face);W.games.carrom=()=>carrom(W,ca)}
+  });
+  // practising pairs swing now and then
+  W.onUpdate(()=>{for(const a of C.list)if(a.swings&&a.person&&a.d<45&&Math.random()<.35&&!a.person.anim.shot){a.person.play('swing',.4);W.audio.play('racket',{pos:[a.x,a.y+1,a.z],vol:.25})}},{every:.6})}
