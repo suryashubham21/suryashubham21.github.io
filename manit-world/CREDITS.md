@@ -34,3 +34,6 @@ Asphalt, rough concrete, plaster, soil (brown and grey), dry mud, maintained and
 Karmic Confluence, Eastern Dreams, An Old Warhorse Goes to Pasture, Land Between the Two Seas.
 
 **"Tarang" and "Dhoop"**, the two songs of the MAFFICK stage, were composed in code for this project (tools/gen_fest_music.py). The band and the DJ are invented.
+
+## Emblem of the institute: tex/emblem.webp
+The emblem belongs to Maulana Azad National Institute of Technology Bhopal. It is shown only inside the campus, in the places where the real buildings, stole and degree folder carry it, and not as a mark of this project. It is not covered by the rights notice above, and its use here does not mean that the institute made or approved this website.

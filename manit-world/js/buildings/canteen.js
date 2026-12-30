@@ -2,7 +2,7 @@
 // Plan metres: u = x east, v = z south. The front looks north to the road.
 import * as THREE from 'three';
 import {Kit,site} from '../core/kit.js';
-import {rng} from '../core/util.js';
+import {rng,drawEmblem} from '../core/util.js';
 import {Mir,Strip,bentSign,fit,arc,flatRoof,defineProps,FONT} from './ac_util.js';
 const G=.45,X0=46.5,X1=78,Z0=46.6,Z1=76,T=9.8;      // hall block
 const WH='plaster#f2efe8',SP='stone#d3bf9c',BK='paint#17181b',FR={frame:'paint#1d2126',fw:.06},BLUE='glass#2f6f9c';
@@ -41,10 +41,10 @@ function hall(W,k,m){const N=new Strip(m,'u',Z0,-1),r=rng(41);
   const op=[];for(const[x,w]of[[1.6,5.2],[24.7,5.2]])op.push({x,y:2.2,w,h:2.6,win:{...FR,mull:4,trans:[.3],glass:BLUE}});op.push({x:9.4,y:3.2,w:12.7,h:1.7,win:{...FR,mull:9,glass:BLUE}});
   N.wall(WH,X0,X1,0,3.6,T+.6,op);N.box(WH,X0-.05,0,3.55,X1+.05,.28,4.1,{skip:'k'});N.box(WH,X0-.05,0,T-.35,X1+.05,.35,T+.65,{skip:'k'});
   for(const[a,b]of[[.35,1.5],[6.95,9.25],[22.25,24.55],[30,31.15]])N.box(SP,X0+a,0,4.1,X0+b,.2,T-.35,{skip:'ktb'});N.box(SP,X0+1.5,0,4.1,X0+6.95,.12,5.6,{skip:'k'});N.box(SP,X0+24.55,0,4.1,X0+30,.12,5.6,{skip:'k'});
-  // purple board, bowed outwards, with a plain ring in place of the emblem
+  // purple board, bowed outwards, with the emblem at the left
   {const c=arc([71.4,Z0-.35],[53.1,Z0-.35],1.15),pts=Array.from({length:21},(_,i)=>c.at(i/20)),y0=4.15,h=2.15;
     for(let i=0;i<20;i++){const a=pts[i],b=pts[i+1];k.onWall(a,b,y0,(q,L)=>{q.boxAB('paint#4a2a72',0,0,-.14,L,h,0,{skip:'lr'})})}
-    bentSign(k,pts,y0+.06,h-.12,(g,w,H)=>{const l=g.createLinearGradient(0,0,w,0);l.addColorStop(0,'#4b2783');l.addColorStop(.5,'#6a35a6');l.addColorStop(1,'#4b2783');g.fillStyle=l;g.fillRect(0,0,w,H);g.textBaseline='middle';g.textAlign='center';g.fillStyle='#fff';fit(g,'\u0921\u0949. \u090f\u0938. \u0930\u093e\u0927\u093e\u0915\u0943\u0937\u094d\u0923\u0928 \u0938\u092d\u093e\u0917\u093e\u0930',w*.55,H*.29,w*.7,H*.36,700);fit(g,'Dr. S. Radhakrishnan Auditorium',w*.55,H*.71,w*.78,H*.36,700);g.strokeStyle='#e8c25a';g.lineWidth=H*.05;g.fillStyle='#fbf6e6';g.beginPath();g.arc(w*.085,H*.5,H*.36,0,7);g.fill();g.stroke();g.fillStyle='#b3262b';g.beginPath();g.arc(w*.085,H*.5,H*.2,0,7);g.fill()},{off:.03,px:110});
+    bentSign(k,pts,y0+.06,h-.12,(g,w,H)=>{const l=g.createLinearGradient(0,0,w,0);l.addColorStop(0,'#4b2783');l.addColorStop(.5,'#6a35a6');l.addColorStop(1,'#4b2783');g.fillStyle=l;g.fillRect(0,0,w,H);g.textBaseline='middle';g.textAlign='center';g.fillStyle='#fff';fit(g,'\u0921\u0949. \u090f\u0938. \u0930\u093e\u0927\u093e\u0915\u0943\u0937\u094d\u0923\u0928 \u0938\u092d\u093e\u0917\u093e\u0930',w*.55,H*.29,w*.7,H*.36,700);fit(g,'Dr. S. Radhakrishnan Auditorium',w*.55,H*.71,w*.78,H*.36,700);drawEmblem(g,w*.085,H*.5,H*.84)},{off:.03,px:110});
     m.box(BK,54,Z0-1.2,4.4,54.12,Z0,4.5);m.box(BK,70.4,Z0-1.2,4.4,70.52,Z0,4.5)}
   // black hoops along the kerb
   k.lod('mid',()=>{for(let i=0;i<16;i++){const x=47+i*2.1;if(x>58&&x<66)continue;for(const s of[0,1.3])k.bar(BK,[x+s,0,42.6],[x+s,.75,42.6],.03,6);k.bar(BK,[x,.75,42.6],[x+.2,.9,42.6],.03,6);k.bar(BK,[x+.2,.9,42.6],[x+1.1,.9,42.6],.03,6);k.bar(BK,[x+1.1,.9,42.6],[x+1.3,.75,42.6],.03,6)}});

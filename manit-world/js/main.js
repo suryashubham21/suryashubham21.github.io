@@ -1,3 +1,4 @@
+import {emblem} from './core/util.js';
 import * as THREE from 'three';
 import {W,tickLod} from './core/world.js';
 import {makeTerrain} from './core/terrain.js';
@@ -19,9 +20,10 @@ export async function boot(){
   const cv=$('#view');W.renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!T});
   const R=W.renderer;W.quality=pickQuality();R.setPixelRatio(Math.min(devicePixelRatio||1,{ultra:1.75,high:1.5,med:1.15}[W.quality]||.9));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.25;
   W.scene=new THREE.Scene();W.camera=new THREE.PerspectiveCamera(58,1,.12,5200);W.claimed=new Set();W.claim=(...k)=>k.forEach(q=>W.claimed.add(q));
+  const mark=new Promise(r=>{const i=new Image();i.onload=()=>{emblem.img=i;emblem.ratio=i.width/i.height;r()};i.onerror=()=>r();i.src='tex/emblem.webp'});
   W.json=json;stubs(W);bar(.02,'Reading the campus map');
   const[campus,terrain,city,tex,walls]=await Promise.all([json('data/campus.json'),json('data/terrain.json'),json('data/city.json',true),json('tex/manifest.json',true),json('data/walls.json',true)]);
-  W.data={campus,city,walls,tex:tex||[]};W.terrain=makeTerrain(terrain);W.physics=makePhysics(W.terrain);W.roads=makeRoads(campus);W.mats=makeMats(W);W.props=makeProps(W);W.input=makeInput(W,cv);W.interact=makeInteract(W);W.player=makePlayer(W);
+  await Promise.race([mark,new Promise(r=>setTimeout(r,6000))]);W.data={campus,city,walls,tex:tex||[]};W.terrain=makeTerrain(terrain);W.physics=makePhysics(W.terrain);W.roads=makeRoads(campus);W.mats=makeMats(W);W.props=makeProps(W);W.input=makeInput(W,cv);W.interact=makeInteract(W);W.player=makePlayer(W);
   const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);W.camera.aspect=w/h;W.camera.fov=w<h?70:58;W.camera.updateProjectionMatrix();W.post?.setSize(w,h)};W.resize=size;addEventListener('resize',size);size();
   const want=T?.only,skip=T?.skip||[],list=MODULES.filter(([f])=>{const n=f.split('/')[1];return want?want.includes(n)||want.includes(f.split('/')[0]):!skip.includes(n)&&!skip.includes(f.split('/')[0])});
   W.timing={};let i=0;

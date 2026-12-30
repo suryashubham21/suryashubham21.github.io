@@ -1,7 +1,7 @@
 // Main Building: the tall entrance block with its porch, jaali stair window, lettering, foyer, stair, upper lobby and the corridor to the court.
 // Local frame: x to the right along the front (0..12), z towards someone standing in front, y up. Measured from four photographs.
 import {Kit} from '../core/kit.js';
-import {rng} from '../core/util.js';
+import {rng,emblemCanvas} from '../core/util.js';
 import {C,fq,tuft,hedgeRow} from './mb_util.js';
 import {canvas,relief,arcText,pinup,noticeAtlas,DEV,SERIF,SANS} from './mb_draw.js';
 const FC='plaster#f8f4ea',SIDE='plaster#ece7dc',RED='plaster#bd4b40',WHITE='paint#f4f2ec',F=.45;
@@ -16,9 +16,7 @@ export function jaali(k,m,x0,y0,x1,y1,z,s=.4,w=.068,d=.1){const W=x1-x0,H=y1-y0;
 function lettering(k){const X0=.3,X1=7.5,Y0=7.2,Y1=12.2,S=130,ink='#2f211a';const c=canvas((X1-X0)*S,(Y1-Y0)*S,g=>{const X=x=>(x-X0)*S,Y=y=>(Y1-y)*S;g.fillStyle=ink;g.textBaseline='middle';g.textAlign='center';const fit=(t,x,y,w,px,f)=>{g.font=`${f.includes('Deva')?700:700} ${px}px ${f}`;const m=g.measureText(t).width;g.save();g.translate(X(x),Y(y));g.scale(w*S/m,1);g.lineWidth=3;g.lineJoin='round';g.strokeStyle=ink;g.strokeText(t,0,0);g.fillText(t,0,0);g.restore()};
     fit('मौलाना आज़ाद राष्ट्रीय प्रौद्योगिकी संस्थान',3.88,11.72,6.72,64,DEV);fit('भोपाल',3.88,10.95,1.18,58,DEV);fit('MAULANA AZAD',3.88,10.38,3.62,60,SERIF);fit('BHOPAL',3.86,7.5,1.62,58,SERIF);
     g.font=`700 60px ${SERIF}`;arcText(g,'NATIONAL INSTITUTE OF TECHNOLOGY',X(3.9),Y(6.12),3.72*S,Math.PI*1.5-1.13,Math.PI*1.5+1.13,.76,3)});relief(k,c,(X0+X1)/2,(Y0+Y1)/2,0,X1-X0,Y1-Y0,{depth:.06,far:650});
-  // plain disc in the colours of the emblem
-  const d=canvas(256,256,g=>{const R=(r,f)=>{g.fillStyle=f;g.beginPath();g.arc(128,128,r,0,7);g.fill()};R(127,'#c9a12c');R(116,'#e6cf6a');R(108,'#1b8fc4');R(84,'#4fb6dd');R(52,'#1a6f9f')});
-  k.cyl('paint#c9a12c',3.86,8.38,.06,.01,.01,{seg:3});const m=new k.W.THREE.MeshStandardMaterial({map:new k.W.THREE.CanvasTexture(d),roughness:.6});m.map.colorSpace='srgb';const q=new k.W.THREE.Mesh(new k.W.THREE.CylinderGeometry(.6,.6,.07,36),[new k.W.THREE.MeshStandardMaterial({color:'#b8922a',roughness:.6}),m,m]);q.rotation.x=Math.PI/2;q.position.set(3.86,8.78,.035);q.updateMatrix();k.add(q,600)}
+  const e=emblemCanvas();if(e)relief(k,e,3.86,8.80,0,1.21*e.width/e.height,1.21,{depth:.05,far:650,lit:.10})}
 export function front(W,y,A){W.props.define('mb_lamp',q=>{q.cyl('paint#c3c7c5',0,0,0,.05,3.5,{seg:7,r2:.04});q.cyl('paint#8d9294',0,3.5,0,.05,.08,{seg:8,r2:.19});q.cyl('lamp#fff0cf',0,3.58,0,.17,.1,{seg:10});q.cyl('paint#d8c56a',0,3.68,0,.24,.1,{seg:10,r2:.06})},{far:260,solid:[.16,.16,3]});const k=new Kit(W,'mb:front',{at:[27.7,-45.2],rot:-Math.PI/2,y}),L=(m,...a)=>fq(k,m,...a);
   // ---- blank wall, recess, edges
   const U=3.74,T=13.4,RL=7.79,RR=11.41,RT=12.85,RB=4.62;L(FC,0,U,RL,T,0);L(FC,RR,U,12,T,0);L(FC,RL,RT,RR,T,0);L(FC,RL,U,RR,RB,0);
@@ -58,7 +56,7 @@ export function front(W,y,A){W.props.define('mb_lamp',q=>{q.cyl('paint#c3c7c5',0
   L(C.brown,7.66,F,12,3.12,.02);px(k,C.brown,12.02,-1.6,.02,0,3.12,1);k.quad(C.cap,[7.66,3.12,.02],[12.02,3.12,.02],[12.02,3.12,-.3],[7.66,3.12,-.3]);L('glass#2b353b',7.66,3.12,12,U,-.2);px(k,'glass#2b353b',11.85,-4.1,-.2,3.12,U,1);px(k,C.cream,12,-4.1,-1.6,0,3.12,1);px(k,'plaster#d9cfb8',12,-1.6,.02,-.1,.45,1);
   k.lod('mid',()=>{for(let i=0;i<=6;i++)k.boxAB(C.frame,7.66+i*.7,3.12,-.22,7.72+i*.7,U,-.15,{skip:'k'});for(let i=0;i<4;i++)k.boxAB(C.frame,11.84,3.12,-.6-i*1.0,11.9,U,-.54-i*1.0,{skip:'l'})});
   k.sign(['MAULANA AZAD NATIONAL INSTITUTE OF TECHNOLOGY','BHOPAL'],9.4,1.62,.035,3.3,.5,{fg:'#f3e3b4',size:.66,far:160});
-  k.lod('mid',()=>{k.in(9.4,2.45,.02,0,()=>{k.pushM(new W.THREE.Matrix4().makeRotationX(Math.PI/2));k.cyl('paint#d5b04a',0,0,0,.34,.05,{seg:26});k.cyl('paint#8b5548',0,.05,0,.25,.012,{seg:26});k.cyl('paint#d5b04a',0,.062,0,.17,.012,{seg:20});k.pop()})});
+  {const e=emblemCanvas(324);if(e)relief(k,e,9.4,2.47,.01,.72*e.width/e.height,.72,{depth:.03,layers:3,far:160})}
   // side walls at ground level
   px(k,C.redDark,0,-8.1,-.55,0,U,-1);k.lod('mid',()=>{for(const z of[-3.2,-6.2]){k.boxAB('glass#2d3840',-.03,1.5,z-.8,0,3,z+.8,{skip:'r'});for(const a of[-.8,-.03,.74])k.boxAB(C.frame,-.05,1.5,z+a,0,3,z+a+.06,{skip:'r'})}});
   // colliders of the front

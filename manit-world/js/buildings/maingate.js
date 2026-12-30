@@ -2,7 +2,7 @@
 // Local frame: a visitor stands outside (north-west) at +z looking at the gate; x runs to his right. Way in = left half, way out = right half.
 import * as THREE from 'three';
 import {Kit,site} from '../core/kit.js';
-import {rng} from '../core/util.js';
+import {rng,emblemCanvas} from '../core/util.js';
 import {canvas,relief,DEV,SANS} from './mb_draw.js';
 import {reserve,tuft} from './mb_util.js';
 const CR='plaster#e9dfb4',YL='granite#8a5546',BK='paint:gateBlack',RD='paint:gateRed',GR='paint#8fb07c',ARM='paint#dc3f3b';
@@ -53,7 +53,7 @@ export default async function build(W){const b=site('b125');W.claim('b125');cons
   k.boxAB('granite#1b1c1f',-3.5,.5,-.75,.1,3.85,-.12,{solid:true});k.boxAB(CR,-3.5,0,-4.2,-3.2,3.45,-.75,{skip:'b',solid:true});k.boxAB(CR,-3.6,3.45,-4.3,-3.05,3.7,-.75);k.lod('mid',()=>{for(const y of[1.17,1.84,2.51,3.18])fq('paint#0b0b0c',-3.5,y,.1,y+.012,-.115);for(const x of[-2.6,-1.7,-.8])k.poly('paint#0b0b0c',[[x,.5,-.115],[x+.012,.5,-.115],[x+.012,3.85,-.115],[x,3.85,-.115]],[[0,0],[1,0],[1,1],[0,1]],[0,0,1])});
   {const c=canvas(1024,560,(g,w,h)=>{g.fillStyle='#f0b51e';g.textAlign='center';g.textBaseline='middle';const L=(t,y,s,ww,f)=>{g.font=`800 ${s}px ${f}`;const m=g.measureText(t).width;g.save();g.translate(w/2,y);g.scale(ww*w/m,1);g.fillText(t,0,0);g.restore()};L('MANIT Bhopal',250,185,.96,SANS)});relief(k,c,-1.7,2.02,-.1,3.45,1.75,{depth:.04,far:260});
     {const F=canvas(480,320,(g,w,h)=>{g.fillStyle='#ff9933';g.fillRect(0,0,w,h/3);g.fillStyle='#ffffff';g.fillRect(0,h/3,w,h/3);g.fillStyle='#138808';g.fillRect(0,h*2/3,w,h/3);g.translate(w/2,h/2);const R=h/3*.46;g.strokeStyle=g.fillStyle='#0a1a8c';g.lineWidth=R*.12;g.beginPath();g.arc(0,0,R*.93,0,7);g.stroke();g.beginPath();g.arc(0,0,R*.18,0,7);g.fill();g.lineWidth=R*.055;for(let i=0;i<24;i++){g.save();g.rotate(i/24*Math.PI*2);g.beginPath();g.moveTo(R*.15,0);g.lineTo(R*.9,0);g.stroke();g.restore()}});k.boxAB('paint#2a2c30',-2.75,3.95,-.42,-.65,5.35,-.3);for(const x of[-2.4,-1.0])k.bar('paint#2a2c30',[x,3.8,-.36],[x,3.98,-.36],.03,6);k.canvas(F,-1.7,4.65,-.29,2.0,1.33,{bg:true,far:420,glow:.8})}
-    const d=canvas(256,256,g=>{for(const[q,f]of[[127,'#d8b13a'],[112,'#f1e2b0'],[104,'#2b86c6'],[72,'#59b0e0'],[40,'#1d5f96']]){g.fillStyle=f;g.beginPath();g.arc(128,128,q,0,7);g.fill()}});k.in(-1.7,3.36,-.1,0,()=>{const t=new THREE.CanvasTexture(d);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.05,32),[new THREE.MeshStandardMaterial({color:'#c79f33'}),new THREE.MeshStandardMaterial({map:t,roughness:.5}),new THREE.MeshStandardMaterial({color:'#c79f33'})]);m.rotation.set(Math.PI/2,Math.PI/2,0,'XYZ');m.updateMatrix();k.add(m,300)})}
+    const e=emblemCanvas();if(e)relief(k,e,-1.7,3.17,-.1,1.16*e.width/e.height,1.16,{depth:.04,far:420,lit:.42})}
   // ---- island in front, on the climb: red-brown granite planter with a black cap, footpaths that go down in long low steps
   const IW=2.05,ZE=17.2,gy=z=>{const p=k.world(0,0,z);return W.terrain.height(p[0],p[2])-k.y},cuts=[-.4,2.4,4.8,7.2,9.6,12,14.4,16.8],GB='granite#1d1e21',GR2='granite#9c6352';
   for(let q=0;q<cuts.length-1;q++){const a=cuts[q],c=cuts[q+1],h=Math.max(gy(a),gy(c))+.17,lo=Math.min(gy(a),gy(c))-.5;

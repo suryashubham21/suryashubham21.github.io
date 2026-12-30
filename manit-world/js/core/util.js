@@ -3,6 +3,12 @@ export const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 export const lerp=(a,b,t)=>a+(b-a)*t;
 export const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 export const TAU=Math.PI*2;
+/** The emblem of the institute, from the file tex/emblem.webp (given by Shubham). Loaded by main.js before anything is built. */
+export const emblem={img:null,ratio:307/324};
+/** paint it on a canvas: middle x,y and height h. false when the file is missing, the caller then leaves the spot plain */
+export function drawEmblem(g,x,y,h){if(!emblem.img)return false;const w=h*emblem.ratio;g.save();g.imageSmoothingQuality='high';g.drawImage(emblem.img,x-w/2,y-h/2,w,h);g.restore();return true}
+/** a canvas that holds nothing but the emblem */
+export function emblemCanvas(h=648){const c=document.createElement('canvas');c.height=h;c.width=Math.round(h*emblem.ratio);return drawEmblem(c.getContext('2d'),c.width/2,h/2,h)?c:null}
 /** Seeded random: rng(7) returns a function giving 0..1. Always use this in world building so every visit looks the same. */
 export function rng(seed=1){let s=seed>>>0||1;return()=>{s=Math.imul(s^s>>>15,1|s);s=s+Math.imul(s^s>>>7,61|s)^s;return((s^s>>>14)>>>0)/4294967296}}
 export const hash2=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
