@@ -7,7 +7,7 @@ import {Mir,Strip,defineProps,dome,tube,circle,ribbonWall,flatRoof} from './ac_u
 const C=.45,G=1.05,H=3.3,F1=G+H,F2=F1+H,F3=F2+H,R=F3+H; // court, floors, roof
 const ST='stone#e3cfa8',PL='plaster#dcc9a2',BR='plaster#7d4f39',WH='plaster#fbf4e4',DECK='concrete#c4b9ad',GL=['#33414a','#3e4e58','#2b363d','#54646d'];
 
-export default async function build(W){defineProps(W);(W.noTrees||(W.noTrees=[])).push([377,-104,33],[377,-78,26],[362,-92,16],[394,-92,14],[380,-134,12]);W.claim('b153','b154','b155','b61');const k=new Kit(W,'lrc',{at:[0,0],y:site('b155').base}),m=new Mir(k,1,1);
+export default async function build(W){defineProps(W);(W.noTufts||(W.noTufts=[])).push([[261,-11],[309,-11],[309,23],[261,23]],Array.from({length:20},(_,i)=>[284+Math.sin(i*.31416)*26,-56+Math.cos(i*.31416)*26]));(W.noTrees||(W.noTrees=[])).push([377,-104,33],[377,-78,26],[362,-92,16],[394,-92,14],[380,-134,12]);W.claim('b153','b154','b155','b61');const k=new Kit(W,'lrc',{at:[0,0],y:site('b155').base}),m=new Mir(k,1,1);
   const S=(ax,c,d)=>new Strip(m,ax,c,d),lev=[G,F1,F2,F3],up=y=>y+1; // walls start 1 m below zero
   const bands=(x,w,ls=lev)=>ls.map(f=>[x,w,f+.75+1,1.95]);
   const slot=(x,w=.85)=>({x,y:G+1.3,w,h:R-G-1.6,win:{frame:'paint:frameDark',mull:1,trans:9,glass:'glass#2c383f'}});

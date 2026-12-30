@@ -59,6 +59,8 @@ const DEF={
   camera:()=>[[box(.13,.085,.06),'#1d1f22'],[cyl(.034,.036,.07,14),'#26292d',[0,-.002,.06],Z],[box(.045,.02,.04),'#1d1f22',[0,.05,0]],[cyl(.026,.026,.002,12),'#43607f',[0,-.002,.096],Z]],
 };
 for(const k of['basketball','football','volleyball','tennisball','ttball','cricketball','shuttle'])DEF[k]=null;
+/** the parts of a thing, for putting it on a table in pieces */
+export const defOf=n=>DEF[n]();
 /** how each thing sits: slot hand 'R'/'L' or 'C' (chest space, standing coordinates), then position and turn */
 const UPR=[H,0,0];// upright thing in a fist: its y axis along the thumb
 const SIT={cup:['R',[.03,-.07,.0],UPR],chai:['R',[.027,-.07,0],UPR],coldcoffee:['R',[.031,-.07,.01],UPR],glass:['R',[.029,-.07,0],UPR],bottle:['R',[.031,-.07,.02],UPR],samosa:['R',[.012,-.14,.02],[0,0,0]],bite:['R',[.02,-.135,.018],[0,0,0]],roti:['R',[.02,-.135,.018],[0,0,0]],

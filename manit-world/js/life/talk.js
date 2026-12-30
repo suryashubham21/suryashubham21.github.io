@@ -106,7 +106,7 @@ You:`}
     function close(){if(P.mode===m)P.leave();else fin()}
     m.refresh=refresh;m.close=close;T=m;ui.append(box);document.body.classList.add('talking');addEventListener('keydown',key,true);refresh();if(sample)store.set('talk.told',true);
     if(!sat){a.anim='idle+wave';setTimeout(()=>{if(T===m&&a.anim==='idle+wave')a.anim='idle+talk'},900)}tell(greet);did(W,'hello','Had a conversation on campus');W.emit('activity',{id:'talk'})}
-  W.talk={open,who,follow,unfollow,get active(){return !!T},get pal(){return pal}};
+  W.talk={open,who,follow,unfollow,speak:(a,t)=>speak(who(a),t),hush,get active(){return !!T},get pal(){return pal}};
   // ---- E: talk to the nearest person
   const hi=W.interact.add({pos:[0,-999,0],r:2.5,priority:-.9,label:()=>{const a=hi.who;return a?a===pal?'Talk to '+who(a).name:'Talk to '+(met(who(a))?who(a).name:{guard:'the guard',faculty:'the professor',cook:'the cook',gardener:'the gardener',driver:'the driver',child:'the child'}[who(a).role]||(who(a).f?'her':'him')):'Talk'},when:()=>!!hi.who&&!P.mode,act(){open(hi.who)}});
   W.onUpdate(()=>{const Q=P.pos;let b=null,bd=2.5;for(const a of C.list){if(!a.person||a.quiet||/sleep|stage/.test(a.anim))continue;const d=Math.hypot(a.x-Q.x,a.z-Q.z);if(d<bd&&Math.abs(a.y-Q.y)<1.5){bd=d;b=a}}hi.who=b;if(b)W.interact.move(hi,b.x,b.y,b.z);else if(hi.pos[1]>-900)W.interact.move(hi,0,-999,0)},{every:.2});

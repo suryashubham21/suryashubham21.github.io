@@ -24,8 +24,9 @@ export default async function build(W){const U=W.ui,P=W.player;if(!U.dialog)retu
 
   // ---- things to do ----
   const actKey=a=>typeof a==='string'?a:a?.id??a?.act??a?.name??a?.title;
+  const BIG=['convocation','fest','garba','diwali','holi','fest-band','function','fest-gig','festdesk'];
   U.views.todo=()=>{const A=W.acts,done=A.filter(a=>log.acts[a.id]).length,by=sorted(A).sort((a,b)=>dist(a.pos)-dist(b.pos));const row=a=>el('div.pl',el('button',{type:'button',onclick:()=>U.travel({...a,exact:true})},el('span.dot',{style:{background:log.acts[a.id]?'#4b8a3f':'#8a3a28'}},icon(log.acts[a.id]?'check':a.icon||'todo',21)),el('span',el('b',a.title),a.sub?el('small',a.sub):null),el('span.d',metres(dist(a.pos)))));
-    U.dialog({id:'todo',hi:'क्या करें',title:'Things to do',sub:A.length?`${done} of ${A.length} done. Choose one to go there, nearest first.`:'',body:A.length?el('div.rows',by.map(row)):el('p.note','No activities have been set up in this version. You can still walk everywhere, open the map and take photos.')})};
+    U.dialog({id:'todo',hi:'क्या करें',title:'Things to do',sub:A.length?`${done} of ${A.length} done. Choose one to go there.`:'',body:A.length?el('div',[['Festivals and big events',BIG.map(id=>A.find(a=>a.id===id)).filter(Boolean)],['Near you',by.filter(a=>!BIG.includes(a.id))]].filter(q=>q[1].length).map(([t,l])=>[el('h3',{style:{margin:'10px 0 4px'}},t),el('div.rows',l.map(row))])):el('p.note','No activities have been set up in this version. You can still walk everywhere, open the map and take photos.')})};
 
   // ---- logbook ----
   U.views.log=()=>{const L=sorted(W.places),n=L.filter(p=>log.places[p.id]).length,A=sorted(W.acts),m=A.filter(a=>log.acts[a.id]).length;const bar=v=>el('div.bar',el('i',{style:{width:Math.round(v*100)+'%'}}));

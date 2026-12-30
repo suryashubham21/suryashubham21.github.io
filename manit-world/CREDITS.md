@@ -25,3 +25,12 @@ Asphalt, rough concrete, plaster, soil (brown and grey), dry mud, maintained and
 - ambientCG (https://ambientcg.com): Ground037 and Rock023 (from https://github.com/TokisanGames/Terrain3D) in g_grass, rubble; Bricks059 (from https://github.com/turanszkij/WickedEngine) in brick; Bricks076A (from https://github.com/playcanvas/engine) in stone; Ground023 (from https://github.com/OGRECave/ogre) in g_litter; Rock020 (from https://github.com/pmndrs/market-assets) in rubble, plasterold, concrete, roofdeck, grunge; Rocks007 (from https://github.com/Zylann/godot_hterrain_demo) in rubble.
 - Poly Haven (https://polyhaven.com): "Aerial Beach 01" by Rob Tuytel in plaster; "Rock Face 03" by Dario Barresi and Rico Cilliers in rubble (both from https://github.com/playcanvas/engine).
 - cgbookcase (https://www.cgbookcase.com): "Sandy Gravel 01" (from https://github.com/google/filament) in g_soil.
+
+## Songs in music/
+**Open Lo-Fi** (https://github.com/btahir/open-lofi), CC0 1.0, public domain: eighteen tracks of the Campus Radio stations, re-encoded at a lower bit rate.
+2 am debug loop, after school rain, bells before sunrise, cassette basement bounce, first coffee thoughts, glow on the overpass, last train home, misty mountain sunrise, petals after rain, porchlight golden hour, roller rink reverie, rooftop static dreams, sidewalk puddles, smoke in the orange sky, soft gold sky, stacks of quiet hours, sunset offbeat, warm mile markers.
+
+**0 A.D. soundtrack** by Wildfire Games (https://play0ad.com, https://github.com/0ad/0ad), Creative Commons Attribution-ShareAlike 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), re-encoded, otherwise unchanged; these four files stay under the same licence:
+Karmic Confluence, Eastern Dreams, An Old Warhorse Goes to Pasture, Land Between the Two Seas.
+
+**"Tarang" and "Dhoop"**, the two songs of the MAFFICK stage, were composed in code for this project (tools/gen_fest_music.py). The band and the DJ are invented.

@@ -30,4 +30,4 @@ Everything works on any host except three things that need the claude.ai page th
 - Map data © OpenStreetMap contributors, ODbL 1.0. The files in `data/` derived from it are under the same licence.
 - Elevation: AWS Terrain Tiles (Mapzen Terrarium; SRTM and other open sources).
 - three.js, MIT licence (`vendor/THREE_LICENSE.txt`).
-- People and their recorded movements: Microsoft Rocketbox (MIT). Leaves, bark, ground and wall photographs: open-licence sources listed with their terms in `CREDITS.md`. Vehicles, buildings, drawings and sounds were made for this project. Buildings were modelled by eye from reference photographs, none of which are included.
+- People and their recorded movements: Microsoft Rocketbox (MIT). Leaves, bark, ground and wall photographs: open-licence sources listed with their terms in `CREDITS.md`. Vehicles, buildings, drawings and sound effects were made for this project. Songs: Open Lo-Fi (CC0), 0 A.D. soundtrack by Wildfire Games (CC BY-SA 3.0) and two own pieces, see `CREDITS.md`. Buildings were modelled by eye from reference photographs, none of which are included.

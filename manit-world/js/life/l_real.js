@@ -1,6 +1,7 @@
 // Realistic people: modelled and photo-textured characters (Microsoft Rocketbox, MIT licence, see CREDITS.md) on the same 27 bones as l_body.js,
 // so every pose and activity works for them too. data/p_<id>.json holds three detail levels, a small picture and the relief, tex/p_<id>.webp the full skin, cloth and hair picture.
 import * as THREE from 'three';
+import {skirtGeo,dressMat,stoleGeo,stoleMat,sashMat,DRESS} from './mass.js';
 const bin=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
 const CJ=[1.17,1.535];// chest and head joint heights of the drawn skeleton; hand targets are given in its space
 export async function makeReal(W,{glow,skin,SKIN_GLSL}){
@@ -26,10 +27,10 @@ export async function makeReal(W,{glow,skin,SKIN_GLSL}){
   // ---- material: photo textures, a mask picks out upper clothes, trousers, skin and hair for new colours
   const mats=new Map(),V4=THREE.Vector4;
   const chunk=`#include <common>
-uniform vec4 uGlow;uniform vec3 uGlowC;uniform float uDark;uniform vec4 uTop,uBot;uniform vec3 uSkinT,uHairT;uniform vec2 uMean;varying vec3 vGw;float mSkin=0.,mHair=0.,mRough=.93;`;
+uniform vec4 uGlow;uniform vec3 uGlowC;uniform float uDark;uniform vec4 uTop,uBot;uniform vec3 uSkinT,uHairT;uniform vec2 uMean;uniform float uPlain;varying vec3 vGw;float mSkin=0.,mHair=0.,mRough=.93;`;
   const mapF=`{vec4 tx=texture2D(map,vMapUv);vec3 c=tx.rgb;diffuseColor.a*=tx.a;float Y=dot(c,vec3(.2126,.7152,.0722));
  if(vMapUv.y<.6664){vec3 mk=smoothstep(.08,.55,texture2D(map,vec2(.5+vMapUv.x*.5,.66667+vMapUv.y*.5)).rgb);float hd=step(.5,vMapUv.x);mSkin=mk.g;mHair=mk.b*hd;
-  c=mix(c,uTop.rgb*min(Y/uMean.x,1.75),mk.r*(1.-hd)*uTop.a);c=mix(c,uBot.rgb*min(Y/uMean.y,1.75),mk.b*(1.-hd)*uBot.a);
+  vec2 yr=vec2(Y)/uMean;yr=mix(min(yr,1.75),min(pow(max(yr,.02),vec2(.28)),1.12),uPlain);c=mix(c,uTop.rgb*yr.x,mk.r*(1.-hd)*uTop.a);c=mix(c,uBot.rgb*yr.y,mk.b*(1.-hd)*uBot.a);
   vec2 h=vec2((vMapUv.x-.5)*2.,vMapUv.y*1.5);float eye=hd*step(.2,h.x)*step(h.x,.345)*step(.86,h.y),mouth=hd*step(h.x,.165)*step(.62,h.y);mSkin*=(1.-eye)*(1.-mouth);
   mRough=mix(mix(.94,.47,mSkin),.72,mHair);mRough=mix(mRough,.06,eye);mRough=mix(mRough,.3,mouth);c*=1.-.35*mouth;
  }else{mHair=1.;mRough=.72;}
@@ -44,8 +45,8 @@ outgoingLight+=vFx.w*lit*fr*vec3(.30,.12,.07);
 #endif
 outgoingLight+=diffuseColor.rgb*(uDark*.045+uGlowC*(1.-smoothstep(uGlow.w*.3,uGlow.w,distance(vGw,uGlow.xyz)))*(.45+.55*saturate(dot(normal,vec3(0.,.8,.6)))));}
 #include <opaque_fragment>`)};mt.customProgramCacheKey=()=>'manit-real'+(skin()?'S':'')}
-  function material(m,L){const key=[m.id,L.topTint||'',L.botTint||'',L.skinTone||'',L.hairTint||''].join('|');let x=mats.get(key);if(x)return x;
-    const tint=(h,v)=>{if(h==='#ffffff00')h=null;const c=h?new THREE.Color(h):one;return h?v.set(c.r,c.g,c.b,.94):v.set(1,1,1,0)},U={uTop:{value:tint(L.topTint,new V4())},uBot:{value:tint(L.botTint,new V4())},uSkinT:{value:new THREE.Color(...(SKINS[L.skinTone]||[1,1,1]))},uHairT:{value:new THREE.Color(...(HAIRS[L.hairTint]||[1,1,1]))},uMean:{value:new THREE.Vector2(Math.max(.03,m.mean[0]),Math.max(.012,m.mean[1]))}};
+  function material(m,L){const key=[m.id,L.topTint||'',L.botTint||'',L.skinTone||'',L.hairTint||'',L.plain?1:0].join('|');let x=mats.get(key);if(x)return x;
+    const tint=(h,v)=>{if(h==='#ffffff00')h=null;const c=h?new THREE.Color(h):one;return h?v.set(c.r,c.g,c.b,.94):v.set(1,1,1,0)},U={uPlain:{value:L.plain?1:0},uTop:{value:tint(L.topTint,new V4())},uBot:{value:tint(L.botTint,new V4())},uSkinT:{value:new THREE.Color(...(SKINS[L.skinTone]||[1,1,1]))},uHairT:{value:new THREE.Color(...(HAIRS[L.hairTint]||[1,1,1]))},uMean:{value:new THREE.Vector2(Math.max(.03,m.mean[0]),Math.max(.012,m.mean[1]))}};
     x=new THREE.MeshStandardMaterial({map:pic(m,'s'),side:THREE.DoubleSide,roughness:1,metalness:0,alphaTest:.42});x.envMapIntensity=.9;x.U=U;x.m=m;hook(x);mats.set(key,x);return x}
   /** give this material the full pictures when somebody is close, the small one otherwise */
   function detail(x,near){const m=x.m;if(near){if(x.full){m.pics.b&&(m.pics.b.used=W.elapsed);m.pics.n&&(m.pics.n.used=W.elapsed);return}const b=pic(m,'b'),n=W.quality==='low'?null:pic(m,'n');if(b.ok&&(!n||n.ok)){x.map=b;if(n){x.normalMap=n;x.normalScale.set(.85,.85);x.needsUpdate=true}x.full=true}}}
@@ -72,8 +73,11 @@ export function wear(m,L){const out=[],get=(key,f)=>{key=m.id+key;let g=wearCach
   if(L.glasses&&L.glasses!=='none')out.push([get('gl'+L.glasses,()=>{const s=shape(),e=m.J[6],z=e[2]+.031,y=e[1]-.003,k=rgb(L.glasses==='round'?'#6b5a3c':'#101114'),rx=L.glasses==='round'?.0225:.0255,ry=L.glasses==='round'?.0215:.0175,x0=.0335,pw=L.glasses==='round'?1:.62,sg=v=>Math.sign(v)*Math.pow(Math.abs(v),pw);
       for(const q of[1,-1]){const P=[];for(let i=0;i<=22;i++){const a=i/22*Math.PI*2;P.push([q*x0+sg(Math.cos(a))*rx,y+sg(Math.sin(a))*ry,z-Math.abs(q*x0+Math.cos(a)*rx)*.16])}s.tube(P,.0017,k,5);if(L.glasses==='sun')s.pillow(q*x0,y,z-.006,rx*2,ry*2,.003,pw,[.006,.007,.009]);s.tube([[q*(x0+rx),y+.006,z-.0095],[q*.074,y+.006,z-.024],[q*.079,y+.004,z-.10],[q*.078,y-.012,z-.125]],.0017,k,5)}
       s.tube([[-(x0-rx),y+.004,z-.001],[0,y+.007,z+.002],[x0-rx,y+.004,z-.001]],.0016,k,5);return s.geo()}),4,'gloss']);
+  // festival skirt with scarf, and the convocation stole
+  if(L.skirt)out.push([get('sk'+(L.scarf===false?0:1),()=>{const g=skirtGeo(m.J[0][1]*.92,{seg:64,scarf:L.scarf});g.translate(...m.J[0]);return g}),0,dressMat(L.skirt===true?DRESS[0]:L.skirt,L.pattern||0)]);
+  if(L.stole||L.sash)out.push([get('stole',()=>{const n=m.J[3][1];const h0=m.J[0][1],zs=[];for(let i=0;i<=24;i++){const y=n-.05-i*.0335;let z=.06;for(const x of[.03,.06,.09,.115])for(const s of[-1,1])if(y>h0-.16)z=Math.max(z,m.surf(x*s,y,1));zs.push(Math.max(z,(zs[i-1]||0)-.0035))}return stoleGeo(n-.02,.80,(x,y)=>{const t=Math.max(0,Math.min(23.99,(n-.05-y)/.0335)),i=Math.floor(t);return zs[i]+(zs[i+1]-zs[i])*(t-i)+.016},m.surf(0,n-.03,-1)-.012)}),2,L.sash?sashMat():stoleMat()]);
   return out}
-let wm=null;export const wearMat=k=>{wm=wm||{cloth:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,side:THREE.DoubleSide}),gloss:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.1,side:THREE.DoubleSide})};return wm[k]};
+let wm=null;export const wearMat=k=>{if(k?.isMaterial)return k;wm=wm||{cloth:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,side:THREE.DoubleSide}),gloss:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.1,side:THREE.DoubleSide})};return wm[k]};
 /** skin and hair colours the editor shows -> what they do to the photographed tone */
 export const SKINS={'#e0b08c':[1.18,1.2,1.22],'#c98f66':[1,1,1],'#a8714b':[.84,.79,.74],'#85573a':[.67,.6,.54],'#5f3d28':[.58,.51,.46]};
 export const HAIRS={'#14100e':[.8,.78,.8],'#4a2c1a':[1.7,1.3,1],'#7a4a28':[2.7,1.6,.95],'#8d8c8a':[4.6,4.9,5.4]};

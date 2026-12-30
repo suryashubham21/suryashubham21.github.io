@@ -1,4 +1,4 @@
-// All sound is made here with Web Audio: no recordings. W.audio.play(name,{pos,vol,rate}), W.audio.loop(name,{pos,vol,r}), W.audio.ambient(name,vol).
+// All effects are made here with Web Audio: no recordings. Songs are files in music/ and belong to js/ui/radio.js and js/life/fest.js. W.audio.play(name,{pos,vol,rate}), W.audio.loop(name,{pos,vol,r}), W.audio.ambient(name,vol).
 // Effects: step jump land bell templebell schoolbell bat ball net bounce whistle cheer clap cup eat page pencil splash guitar tabla dog bird koel myna sparrow peacock crowd
 // shutter click door coin pour sweep whoosh kick racket horn thunder. Unknown names are silent.
 import {clamp,lerp,smooth} from '../core/util.js';

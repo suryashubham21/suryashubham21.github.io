@@ -44,7 +44,8 @@ export default async function build(W){
   const hb=(id,label,ic,key)=>el('button.b',{type:'button',id:'hb-'+id,title:label+(key?' ('+key+')':''),onclick:()=>U.show(id)},icon(ic),el('span',label));
   const bPl=hb('places','Places','pin'),bTo=hb('todo','Things to do','todo'),bFr=hb('friends','Friends','people'),bSe=hb('settings','Settings','gear','Esc');
   const bMu=el('button.b.icon',{type:'button',id:'hb-sound',title:'Sound','aria-label':'Sound',onclick(){U.mute(!settings.mute);if(!U.inMenu)focusWorld()}},icon('sound'));
-  const btns=el('nav.h-btns',{'aria-label':'Menus'},bPl,bTo,bFr,bMu,bSe);
+  const bRa=el('button.b.icon',{type:'button',id:'hb-music',title:'Campus Radio (R)','aria-label':'Campus Radio (R)',onclick:()=>U.show('music')},icon('music'));
+  const btns=el('nav.h-btns',{'aria-label':'Menus'},bPl,bTo,bFr,bRa,bMu,bSe);
   const top=el('div.h-top',{'aria-live':'polite'}),left=el('div.h-left'),low=el('div.h-low'),cards=el('div.cards');
   const stick=el('div.stick',{'aria-hidden':'true'},el('i')),pads=el('div.pads');
   const tags=el('div.nametags',{'aria-hidden':'true'});
@@ -105,7 +106,7 @@ export default async function build(W){
   W.on('mode',m=>{extra.hidden=!m;document.body.classList.toggle('moded',!!m);for(const b of pads.querySelectorAll('.own'))b.remove();for(const t of m?.touch||[])pads.prepend(pad('own',t.label,t.icon,{onpointerdown(e){e.preventDefault();tapKey(t.key||'Space')}}))});
 
   // ---- keys in the world --------------------------------------------------
-  const KEYS={KeyM:'map',KeyL:'log',KeyP:'photo'};
+  const KEYS={KeyM:'map',KeyL:'log',KeyP:'photo',KeyR:'music'};
   W.on('key',c=>{if(stack.length||U.inMenu||U.photo)return;if(c==='Escape'){if(P.mode&&!U.cycling?.())return;U.show('settings');return}if(KEYS[c])U.show(KEYS[c]);else if((c==='Enter'||c==='KeyT')&&U.friends?.joined)U.friends.say()});
 
   // ---- slow refresh: name sign, minimap, compass ----------------------------
