@@ -418,3 +418,4 @@ a.b{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.phone,#hb-phone.buzz{animation:none}}
 /* on small screens these live in the phone */
 @media (max-width:760px){#hb-card,#hb-music,#hb-todo{display:none}}
+.ph-row .cut{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}.ph-row em{background:#f2ad35;color:#20180a;border-radius:10px;min-width:20px;text-align:center;font-style:normal;font-weight:700;font-size:12px;line-height:20px;padding:0 5px}.ph-row>span{min-width:0}
