@@ -37,3 +37,6 @@ Karmic Confluence, Eastern Dreams, An Old Warhorse Goes to Pasture, Land Between
 
 ## Emblem of the institute: tex/emblem.webp
 The emblem belongs to Maulana Azad National Institute of Technology Bhopal. It is shown only inside the campus, in the places where the real buildings, stole and degree folder carry it, and not as a mark of this project. It is not covered by the rights notice above, and its use here does not mean that the institute made or approved this website.
+
+## Walking together on the public page
+The browsers of a group connect directly with **Trystero** 0.27.1 by Dan Motzenbecker (https://github.com/dmotz/trystero), MIT licence, in vendor/trystero.js with its licence beside it.
