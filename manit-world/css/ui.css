@@ -439,3 +439,11 @@ a.b{text-decoration:none}
 .stu-sun{margin:0;font-weight:600}.stu-q{display:flex;gap:8px;align-items:stretch}.stu-q>*{flex:1 1 auto}.stu-q .seg{flex:3 1 0}.stu-q .tg{flex:1 1 0;min-width:112px}.stu-g{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.stu-g .b{flex:1 1 200px;justify-content:center;min-height:50px}.stu-q .b{justify-content:center}
 @media(max-width:1000px){.stu{grid-template-columns:minmax(0,1fr)}.stu-t{grid-template-columns:repeat(5,1fr)}.stu-t button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:12px;text-align:center}.stu-t .ic{width:20px;height:20px}}
 @media(max-width:560px){.stu-q .b span{font-size:14px}.stu-q .b .ic{display:none}.stu-p{padding:9px 11px;gap:6px}}
+
+/* Room 112 */
+.veil.clear{background:none;pointer-events:none}.veil.clear .dlg{pointer-events:auto}
+.rm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.rm-tabs button{min-height:42px;border-radius:6px;background:var(--g2);color:var(--cream);font:600 15px/1 var(--text)}.rm-tabs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.rm-sw{display:flex;flex-wrap:wrap;gap:8px}.rm-sw button{width:56px;height:56px;border-radius:8px;overflow:hidden;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.rm-sw button canvas{display:block;width:100%;height:100%}.rm-sw button[aria-checked=true]{outline:3px solid var(--gold);outline-offset:2px}
+.rm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rm-gal button{display:grid;align-content:center;justify-items:center;gap:5px;min-height:118px;padding:7px 4px;border-radius:7px;background:var(--g2);color:var(--cream);font:600 13px/1.15 var(--text)}.rm-gal button[aria-pressed=true]{outline:3px solid var(--gold)}.rm-gal canvas,.rm-gal img{display:block;max-width:100%;max-height:92px;width:auto;height:auto;border-radius:2px}.rm-gal small{font-size:12px;color:var(--cream2)}
+.rm .opt[aria-pressed=true]{outline:3px solid var(--gold)}
+@media(max-width:760px){.veil.side.clear{align-items:flex-end}.veil.side.clear .dlg{height:54%;width:100%}}

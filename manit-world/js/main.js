@@ -32,7 +32,7 @@ export async function boot(){
   if(!W.player.avatar)W.player.setAvatar(W.people.create({}));
   // rooms are lit after dark by one soft light that stays near the player while there is a roof overhead
   const indoorLight=new THREE.PointLight('#ffeccd',0,15,1.1);W.scene.add(indoorLight);let roof=null;W.onUpdate(()=>{const p=W.player.pos;roof=W.roofAt(p.x,p.y,p.z)},{every:.2});
-  W.onUpdate(dt=>{const p=W.player.pos,on=roof!==null&&W.player.floor?W.night:0;indoorLight.intensity+=(on*5.5-indoorLight.intensity)*Math.min(1,dt*4);indoorLight.position.set(p.x,p.y+Math.min(2,(roof??9)-p.y-1),p.z)});
+  const lampC=new THREE.Color();W.indoor=null;/* a room with its own lamps sets W.indoor={k,c,pos} while the player is in it */W.onUpdate(dt=>{const p=W.player.pos,o=W.indoor,on=roof!==null&&W.player.floor||o?W.night:0,q=Math.min(1,dt*4);indoorLight.intensity+=(on*(o?o.k:5.5)-indoorLight.intensity)*q;indoorLight.color.lerp(lampC.set(o?.c||'#ffeccd'),q);if(o?.pos)indoorLight.position.set(...o.pos);else indoorLight.position.set(p.x,p.y+Math.min(2,(roof??9)-p.y-1),p.z)});
   const s=T?.start||W.start||[-10,-40,Math.PI/2];W.player.teleport(...s);
   bar(1,'Ready');W.emit('ready');loop();
   if(T){W.renderer.setAnimationLoop(null);globalThis.W=W;globalThis.THREE=THREE;globalThis.__step=step;globalThis.__READY=true}else W.renderer.setAnimationLoop(loop)}

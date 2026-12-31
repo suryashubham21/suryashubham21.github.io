@@ -59,7 +59,7 @@ You:`}
   W.life=W.life||{};
   // ---- the conversation itself
   const ui=document.getElementById('ui');
-  function open(a){if(T||!a?.person)return;const w=who(a),p=a.person,first=!met(w)?.n;P.leave();const greet=hello(w);remember(w);mem[w.key].n++;store.set('talk.mem',mem);
+  function open(a){if(T||!a?.person)return;const w=who(a),p=a.person,first=!met(w)?.n;P.leave();const greet=a.greet?.()||hello(w);remember(w);mem[w.key].n++;store.set('talk.mem',mem);
     const back={update:a.update,anim:a.anim,wait:a.wait,line:a.quiet},sat=/sit|sleep/.test(a.anim)||a.seat,hist=[];if(a.pal)unfollow();a.update=null;const was=a.anim;a.speed=0;a.talking=true;
     const line=el('p.tk-line',{'aria-live':'polite'}),you=el('p.tk-you'),opts=el('div.tk-opts'),inp=el('input.in',{type:'text',maxLength:220,placeholder:'Say something of your own',autocomplete:'off','aria-label':'Say something of your own'}),mic=btn(null,'mic',()=>talkMic(),'icon'),send=btn(null,'say',()=>ask(inp.value),'icon main'),own=el('form.tk-own',{onsubmit(e){e.preventDefault();ask(inp.value)}},inp,mic,send),note=el('p.tk-note');
     const vb=btn('Voice',null,()=>{voice=!voice;store.set('talk.voice',voice);vb.setAttribute('aria-pressed',voice);lab();if(voice)speak(w,line.textContent);else hush()},'quiet tk-v'),lab=()=>{(vb.querySelector('span')||vb).textContent=voice?'Voice on':'Voice off'};vb.setAttribute('aria-pressed',voice);lab();
@@ -71,7 +71,7 @@ You:`}
     const said=t=>{hist.push([1,t]);you.textContent='You: '+t;P.avatar.anim.speak=true;p.anim.speak=false;setTimeout(()=>{if(P.avatar?.anim)P.avatar.anim.speak=false},1300)};
     const reply=(t,f)=>{if(busy)return;said(t);setTimeout(()=>{if(T===m)f()},reduce?120:620)};
     const list=()=>places().filter(q=>dist(q)>45);
-    function menu(kind){clearOpts();const o=[];const add=(t,f)=>o.push([t,f]);
+    function menu(kind){clearOpts();const o=[];const add=(t,f)=>o.push([t,f]);if(a.topics&&!kind){for(const q of a.topics({tell,close,bye}))add(...q);add('Bye!',()=>bye());render(o);return}
       if(kind==='where'){const L=[...list().slice(0,3),...list().filter(q=>/Main Building|Library|Learning Resource|Lecture Hall|Canteen|Nescafe|Hostel 8|Lake|Sports Complex/i.test(q.name)).slice(0,6)].filter((q,i,A)=>A.indexOf(q)===i).slice(0,6);for(const q of L)add(short(q.name),()=>{tell(way(q)+' Shall I put it on your map?',{keep:true});clearOpts();render([['Yes, show me the way',()=>{W.ui.setGuide?.({name:short(q.name),pos:q.pos});tell(one(['Done. Follow the line on the round map.','There, the red line on your map.']))}],['Come with me?',()=>{W.ui.setGuide?.({name:short(q.name),pos:q.pos});go(true)}],['No need, thanks',()=>menuTell('No problem.')]])})}
       else{add('Which way to...?',()=>{tell('Tell me, where do you want to go?',{next:'where'})});add('What is this place?',()=>tell(here()));add("What's happening today?",()=>tell(today()));add('Tell me about yourself',()=>tell(about(w)));add('Anything interesting?',()=>tell(small(w)));if(!sat&&!/guard|cook|driver/.test(w.role))add('Walk with me?',()=>go());if(W.moto&&!sat&&!/guard|cook|driver|child/.test(w.role))add('Want a ride?',()=>{tell(one(['On a bike? Yes! Let me get my bag.','Chalo! But no racing.','Finally somebody asks. Let\'s go.']),{keep:true});clearOpts();setTimeout(()=>{if(T===m){close();W.moto.invite(a);if(W.moto.state.kind&&W.moto.riding)return;W.moto.choose().then(()=>{if(!W.moto.riding)follow(a)})}},1700)});add('Take a photo together',()=>{close();setTimeout(()=>W.ui.views?.photo?.(),350)});add('Bye!',()=>bye())}
       render(o)}
