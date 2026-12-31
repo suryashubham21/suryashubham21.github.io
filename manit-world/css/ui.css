@@ -390,3 +390,31 @@ body.riding .cards{display:none}body.riding .h-low{padding-right:250px}@media(ma
 .emo{display:flex;flex-wrap:wrap;gap:6px}
 .pcard-b .b.quiet{color:#12352b;border-color:#12352b}
 a.b{text-decoration:none}
+/* phone */
+.phone{position:absolute;right:20px;bottom:20px;width:300px;height:min(590px,calc(100% - 100px));background:#0f1613;color:#f3eddc;border:7px solid #1b1d1f;border-radius:34px;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 1.5px #43484c;display:flex;flex-direction:column;overflow:hidden;pointer-events:auto;z-index:24;animation:phup .32s cubic-bezier(.2,.9,.25,1);font-size:15px}
+.phone.out{transform:translateY(30px);opacity:0;transition:.22s}
+@keyframes phup{from{transform:translateY(60px);opacity:0}}
+.ph-top{display:flex;justify-content:space-between;padding:9px 20px 5px;font-size:12px;opacity:.85}
+.ph-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 14px 8px;overflow:auto}
+.ph-clock{font:400 40px/1.1 "Yatra One",serif;text-align:center;margin:12px 0 4px}
+.ph-next{display:grid;text-align:left;gap:2px;background:#1c3a30;border:0;color:inherit;border-radius:14px;padding:10px 14px;font:inherit;cursor:pointer}
+.ph-next small{color:#f2ad35}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;margin-top:8px}
+.app{background:none;border:0;color:inherit;font:inherit;font-size:11.5px;display:grid;justify-items:center;gap:5px;cursor:pointer;position:relative;padding:0}
+.app i{width:48px;height:48px;border-radius:14px;background:#24483c;display:grid;place-items:center;color:#f4e6bf}
+.app:nth-child(3n+1) i{background:#8a3a24}.app:nth-child(4n+2) i{background:#2c4f6e}
+.app[data-n]:not([data-n=""])::after,#hb-phone[data-n]::after{content:attr(data-n);position:absolute;top:-5px;right:4px;background:#f2ad35;color:#20180a;border-radius:9px;min-width:18px;padding:0 5px;font-size:12px;line-height:18px;text-align:center;font-weight:700}
+#hb-phone{position:relative}#hb-phone.buzz{animation:bz .5s}@keyframes bz{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+.ph-h{display:flex;align-items:center;gap:8px;padding:2px 0 6px}.ph-h button{background:none;border:0;color:#f2ad35;font-size:30px;line-height:1;cursor:pointer;padding:0 10px 4px 0}.ph-h div{display:grid}.ph-h small{opacity:.7;font-size:12px}
+.chat{overflow:hidden}.ph-log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:7px}
+.ph-log p{margin:0;background:#1f2b26;border-radius:4px 14px 14px 14px;padding:7px 11px;max-width:86%;align-self:flex-start;display:grid;overflow-wrap:anywhere}.ph-log p.me{align-self:flex-end;background:#23573f;border-radius:14px 4px 14px 14px}.ph-log b{font-size:12.5px}.ph-log small{opacity:.55;font-size:10.5px;justify-self:end}.ph-log .ph-none{align-self:center;background:none;opacity:.7;margin:auto}
+.ph-ans{display:grid;gap:6px}.ph-ans button{font:inherit;color:#f3eddc;background:none;border:1px solid #4d7a67;border-radius:18px;padding:8px 14px;cursor:pointer}.ph-ans .go{background:#a03f2b;border-color:#a03f2b}
+.ph-rows{display:grid;gap:6px}.ph-row{display:flex;align-items:center;gap:11px;text-align:left;font:inherit;color:inherit;background:#19231f;border:0;border-radius:12px;padding:9px 11px;cursor:pointer}.ph-row span{display:grid;flex:1}.ph-row small{opacity:.7;font-size:12px}.ph-row .t{width:58px;flex:none}.ph-row.on{background:#23573f}.ph-row i,.pcall>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#1a1206;font-style:normal;font-weight:700;flex:none}
+.ph-ring{width:150px;height:150px;margin:14px auto 4px;border-radius:50%;background:radial-gradient(#0f1613 61%,transparent 62%),conic-gradient(var(--c) calc(var(--p)*1%),#2a3630 0);display:grid;place-content:center;text-align:center}.ph-ring b{font-size:34px;line-height:1.1}.ph-say{text-align:center;margin:4px 6px 8px}
+.ph-end{padding:6px 14px 12px;text-align:center}.ph-end button{background:none;border:0;color:#cfc6ae;font:inherit;font-size:13px;cursor:pointer;padding:4px 20px;border-top:3px solid #6b6f6c;border-radius:0}
+.phone button:focus-visible{outline:2px solid #f2ad35;outline-offset:2px}
+.pcall{position:absolute;left:50%;top:84px;transform:translateX(-50%);width:min(420px,calc(100% - 24px));background:#0f1613;color:#f3eddc;border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 13px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.45);pointer-events:auto;z-index:28}.pcall>div{display:grid}.pcall-b{grid-column:1/-1;display:flex!important;gap:8px;flex-wrap:wrap;margin-top:8px}.pcall-b .b{flex:1 1 130px}.pcall .b.quiet{color:#f3eddc}
+@media (max-width:760px){.phone{right:8px;left:8px;width:auto;max-width:340px;margin-left:auto;bottom:8px;height:min(560px,calc(100% - 80px))}}
+@media (prefers-reduced-motion:reduce){.phone,#hb-phone.buzz{animation:none}}
+/* on small screens these live in the phone */
+@media (max-width:760px){#hb-card,#hb-music,#hb-todo{display:none}}

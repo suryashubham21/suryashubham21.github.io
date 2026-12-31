@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {el,add,clear,btn,icon,store,seg} from './u_dom.js';
 const NOTE='MANIT World. Concept and direction by Shubham Suryawanshi. \u00a9 2026 Shubham Suryawanshi. All rights reserved. This is an independent project and not an official MANIT website. All people in this world are fictional.';
-export const KEYLIST=[['W A S D','Move'],['Shift','Run'],['Space','Jump'],['Drag','Look around'],['E','Use, sit, talk'],['B','Cycle, bike, car'],['C','Book a cab'],['M','Map'],['L','Logbook'],['R','Music, N: next'],['P','Photo mode'],['K','Postcard'],['Esc','Settings']];
+export const KEYLIST=[['W A S D','Move'],['Shift','Run'],['Space','Jump'],['Drag','Look around'],['E','Use, sit, talk'],['B','Cycle, bike, car'],['C','Book a cab'],['M','Map'],['L','Logbook'],['R','Music, N: next'],['P','Photo mode'],['K','Postcard'],['U','Phone'],['Esc','Settings']];
 export const keysList=()=>el('ul.keys',KEYLIST.map(([k,t])=>el('li',k.split(k.length>5&&k.includes(' ')?' ':'|').map(q=>el('kbd',q)),t)));
 export function makeMenu(W){
   const U=W.ui,P=W.player,st=document.querySelector('#start');let block=null,way=store.get('way','walk');
